@@ -1,7 +1,11 @@
-.container-comprar {
+.centraliza {
     display: flex;
     max-width: 1300px;
     margin: 0 auto;
+}
+
+.container-comprar {
+    display: flex;
     gap: 50px;
 }
 
@@ -138,14 +142,12 @@
 
 .container-descricao {
     border-top: 1px solid rgba(0, 0, 0, 0.3);
-    display: flex;
     justify-content: center;
     padding-top: 35px;
-    margin: 35px 0;
 }
 
 .container-descricao .descricao-texto {
-    width: 50%;
+    width: 60%;
 }
 
 .container-descricao .descricao-materiais {
@@ -165,4 +167,49 @@
     line-height: 15px;
     text-align: right;
     font-weight: bold;
+}
+
+/* SECAO RECEM LANÇADOS */
+
+
+.secao-recentes {
+    background-color: white;
+    border-bottom: 5px solid #0000004a;
+    padding: 0 20px 15px 20px;
+    margin-top: 70px;
+}
+
+.secao-recentes h2 {
+    margin: 0;
+    padding: 25px 0;
+}
+
+.recente {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 10px;
+}
+
+.recente .item {
+    flex-direction: column;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    transition: 0.3s;
+    background-color: #f4f4f4;
+}
+
+.recente .item:hover {
+    transform: scale(1.08);
+    cursor: pointer;
+}
+
+.recente .item .nome-item {
+    width: 100%;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    font-size: 12px;
 }
