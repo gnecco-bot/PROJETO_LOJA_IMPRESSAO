@@ -15,6 +15,7 @@ if [[ "${EUID}" -ne 0 ]]; then
 fi
 
 echo "==> Atualizando codigo do repositorio (${BRANCH})..."
+git config --global --add safe.directory "${APP_DIR}" || true
 git -C "${APP_DIR}" fetch --all --prune
 git -C "${APP_DIR}" checkout "${BRANCH}"
 git -C "${APP_DIR}" pull --ff-only origin "${BRANCH}"

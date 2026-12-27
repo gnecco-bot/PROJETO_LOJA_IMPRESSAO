@@ -51,6 +51,7 @@ apt-get install -y \
 
 echo "==> [3/8] Clonando ou atualizando repositorio em ${APP_DIR}..."
 mkdir -p "$(dirname "${APP_DIR}")"
+git config --global --add safe.directory "${APP_DIR}" || true
 if [[ -d "${APP_DIR}/.git" ]]; then
   git -C "${APP_DIR}" fetch --all --prune
   git -C "${APP_DIR}" checkout "${BRANCH}"
