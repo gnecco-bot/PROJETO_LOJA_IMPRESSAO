@@ -1,30 +1,47 @@
-<div id='menu'>
-  <div class="menu-container" id="menu-container">
+{% load static %}
+<div id="menu">
+  <aside class="menu-container" id="menu-container" aria-label="Menu de categorias">
 
-    <span class="fechar" onclick="fecharMenu()">&times;</span>
-    <div class="saudacao">
-      <h2>Olá!</h2>
-      <a href="">Entrar</a>
-      <a href="">Registrar</a>
-      <a href="">Minha conta</a>
+    <div class="menu-topo">
+      <a href="{% url "app-ecommerce:pagina_inicial" %}" class="menu-brand">
+        <img src="{% static "img/andromeda.jpeg" %}" alt="Andrômeda Studio">
+        <span>
+          <strong>ANDRÔMEDA</strong>
+          <small>STUDIO 3D</small>
+        </span>
+      </a>
+      <button type="button" class="fechar" onclick="fecharMenu()" aria-label="Fechar menu">&times;</button>
     </div>
-    <div class="destaques">
+
+    <div class="menu-bloco">
+      <h2>Navegação</h2>
+      <a href="{% url "app-ecommerce:pagina_inicial" %}"><i class="fa-solid fa-house"></i><span>Página Inicial</span></a>
+      <a href="{% url "app-ecommerce:catalogo" %}"><i class="fa-solid fa-store"></i><span>Catálogo Completo</span><em>{{ total_produtos_loja|default:'0' }}</em></a>
+      <a href="{% url "app-ecommerce:ver_carrinho" %}"><i class="fa-solid fa-cart-shopping"></i><span>Meu Carrinho</span><em>{{ carrinho_total_itens|default:0 }}</em></a>
+      <a href="{% url "app-ecommerce:consultar_pedidos" %}"><i class="fa-solid fa-box-open"></i><span>Meus Pedidos</span></a>
+    </div>
+
+    <div class="menu-bloco">
       <h2>Destaques</h2>
-      <a href="">Mais Vendidos</a>
-      <a href="">Novidades da Amazon</a>
-    </div>
-    <div class="categorias">
-      <h2>Categorias</h2>
-      <a href="">MASCARAS</a>
-      <a href="">QUADROS</a>
-      <a href="">XADREZ</a>
-      <a href="">BONECOS</a>
-      <a href="">GAMES</a>
-      <a href="">RELOGIOS</a>
-      <a href="">CHAVEIROS</a>
-      <a href="">BASE</a>
-      <a href="">COSPLAY</a>
+      <a href="{% url "app-ecommerce:pagina_inicial" %}#destaques"><i class="fa-solid fa-fire"></i><span>Novidades em Alta</span></a>
+      <a href="{% url "app-ecommerce:catalogo" %}?ordem=populares"><i class="fa-solid fa-chart-line"></i><span>Mais Populares</span></a>
+      <a href="{% url "app-ecommerce:catalogo" %}?ordem=avaliados"><i class="fa-solid fa-star"></i><span>Mais Avaliados</span></a>
     </div>
 
-  </div>
+    <div class="menu-bloco">
+      <h2>Categorias</h2>
+      {% for cat in categorias_globais %}
+        <a href="{% url "app-ecommerce:catalogo" %}?categoria={{ cat.slug }}"><i class="{{ cat.icone }}"></i><span>{{ cat.nome }}</span><em>{{ cat.produtos.count }}</em></a>
+      {% endfor %}
+    </div>
+
+    <div class="menu-rodape">
+      <a href="https://wa.me/551199847727" target="_blank" rel="noopener noreferrer" class="menu-whats"><i class="fab fa-whatsapp"></i> Encomendar no WhatsApp</a>
+      <div class="menu-links-mini">
+        <a href="{% url "app-ecommerce:sobre_ajuda" %}">Sobre &amp; Ajuda</a>
+        <a href="/admin/">Painel Admin</a>
+      </div>
+    </div>
+
+  </aside>
 </div>

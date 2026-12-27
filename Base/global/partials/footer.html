@@ -1,149 +1,89 @@
 {% load static %}
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<footer>
-  <div class="footer-dados">
-    <div class="footer-item">
-      <img src="{% static  "img/andromeda.jpeg" %}" alt="">
-      <ul>
-        <li class='footer-input'>
-          <input type="text" name="" id="" placeholder="Seu E-mail aqui">
-          <button>ASSINAR</button>
-        </li>
-        <li class="footer-input-p">Receba Novidades e Ofertas no seu E-mail</li>
-      </ul>
+<footer class="site-footer" id="rodape">
+  <div class="footer-wrapper">
+    <div class="footer-dados">
+
+      <div class="footer-brand-col">
+        <a href="{% url "app-ecommerce:pagina_inicial" %}" class="footer-logo-link">
+          <img src="{% static "img/andromeda.jpeg" %}" alt="Logo Andrômeda Studio">
+          <div>
+            <strong>ANDRÔMEDA</strong>
+            <span>STUDIO 3D</span>
+          </div>
+        </a>
+        <p class="footer-resumo">
+          Estúdio especializado em impressão 3D de alta definição, pintura artesanal feita à mão, dioramas, máscaras cosplay e projetos sob medida.
+        </p>
+        <form class="footer-newsletter" action="{% url "app-ecommerce:assinar_newsletter" %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <div class="footer-newsletter-grupo">
+            <input type="email" name="email" placeholder="Seu melhor e-mail" required aria-label="E-mail para newsletter">
+            <button type="submit">ASSINAR</button>
+          </div>
+          <small>Receba lançamentos exclusivos e cupons no seu e-mail.</small>
+        </form>
+      </div>
+
+      <div class="footer-item">
+        <h3>LOJA &amp; CATEGORIAS</h3>
+        <ul>
+          <li><a href="{% url "app-ecommerce:catalogo" %}">Catálogo Completo</a></li>
+          <li><a href="{% url "app-ecommerce:catalogo" %}?categoria=figures">Action Figures 3D</a></li>
+          <li><a href="{% url "app-ecommerce:catalogo" %}?categoria=mascaras">Máscaras &amp; Cosplay</a></li>
+          <li><a href="{% url "app-ecommerce:catalogo" %}?categoria=dioramas">Maquetes &amp; Dioramas</a></li>
+          <li><a href="{% url "app-ecommerce:catalogo" %}?categoria=suportes">Gabinetes &amp; Suportes</a></li>
+          <li><a href="{% url "app-ecommerce:catalogo" %}?categoria=personalizados">Projetos Personalizados</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-item">
+        <h3>INSTITUCIONAL</h3>
+        <ul>
+          <li><a href="{% url "app-ecommerce:sobre_ajuda" %}">Sobre a Andrômeda Studio</a></li>
+          <li><a href="{% url "app-ecommerce:sobre_ajuda" %}#como-funciona">Como Produzimos em 3D</a></li>
+          <li><a href="{% url "app-ecommerce:sobre_ajuda" %}#faq">Perguntas Frequentes (FAQ)</a></li>
+          <li><a href="{% url "app-ecommerce:consultar_pedidos" %}">Acompanhar Meus Pedidos</a></li>
+          <li><a href="{% url "app-ecommerce:ver_carrinho" %}">Meu Carrinho</a></li>
+          <li><a href="/admin/">Acesso Administrativo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-item">
+        <h3>ATENDIMENTO &amp; REDES</h3>
+        <ul>
+          <li>
+            <a href="https://wa.me/551199847727" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp"></i> +55 (13) 988281282
+            </a>
+          </li>
+          <li>
+            <a href="mailto:andromeda.studio@gmail.com">
+              <i class="fa-regular fa-envelope"></i> andromeda.studio@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram"></i> @andromeda.studio3d
+            </a>
+          </li>
+          <li>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-youtube"></i> YouTube • Bastidores 3D
+            </a>
+          </li>
+          <li>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-tiktok"></i> TikTok • Timelapses
+            </a>
+          </li>
+        </ul>
+      </div>
+
     </div>
 
-    <div class="footer-item">
-      <p>QUEM SOMOS</p>
-      <ul>
-        <li>Sobre nós</li>
-        <li>Como começamos</li>
-      </ul>
+    <div class="direitos">
+      <p>© 2026 Andrômeda Studio 3D — Todos os direitos reservados • Impressão 3D Artesanal &amp; Colecionáveis</p>
     </div>
-
-    <div class="footer-item">
-      <p>REDES SOCIAIS</p>
-      <ul>
-        <li><a href=""><span class="fab fa-instagram"></span> INSTAGRAM</a></li>
-        <li><a href=""><span class="fab fa-youtube"></span> YOUTUBE</a></li>
-        <li><a href=""><span class="fab fa-tiktok"></span> TIKTOK</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-item">
-      <p>SUPORTE TECNICO</p>
-      <ul>
-        <li>Fale Conosco</li>
-        <li>Central de ajuda</li>
-        <li>Minha conta</li>
-        <li>Meus pedidos</li>
-        <li>+55 (11) 99847727</li>
-        <li>andromeda.studio@gmail.com</li>
-      </ul>
-    </div>
-
-  </div>
-  <div class="direitos">
-    <p>© 2026 Iron Studios - TODOS OS DIREITOS RESERVADOS
-
-|
-Ibiza Collectibles Comercio, Importacao Exportacao LTDA 11.815.832/0001-82</p>
   </div>
 </footer>
-
-<style>
-
-  footer {
-    background-color: rgb(0, 0, 0);
-    margin: 0;
-    padding: 0;
-  }
-  
-  .footer-dados {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    color: white;
-    height: 300px;
-    padding: 0 90px;
-  }
-
-  .footer-item {
-    flex-direction: column;
-  }
-
-  .footer-item p {
-    font-size: 58px;
-    left: 0;
-  }
-
-  .footer-item img {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    height: 125px;
-    width: 125px;
-    border-radius: 50%;
-  }
-
-  .footer-item input {
-    border: none;
-    border-radius: 4px;
-    padding: 10px 20px;
-    background-color: #ccc;
-    margin: 0;
-  }
-
-  .footer-item input::placeholder {
-    color: #515151;
-  }
-
-  .footer-item button {
-    margin: 0;
-    padding: 10px ;
-    border: none;
-    font-weight: bold;
-    background-color: red;
-    color: white;
-  }
-
-  .footer-item .footer-input-p {
-    font-size: 12px;
-    text-align: center;
-  }
-
-  .footer-item ul {
-    margin: 0;
-    padding: 0;
-  }
-
-  .footer-item ul li {
-    margin: 15px 0;
-    list-style: none;
-  }
-
-  .footer-item p {
-    font-size: 18px;
-    font-weight: bold;
-  }
-
-  .footer-item a {
-    text-decoration: none;
-    color: white;
-  }
-
-  .footer-item a:hover {
-    color: #ccc;
-  }
-
-  .direitos {
-    padding: 15px;
-  }
-
-  .direitos p {
-    font-size: 12px;
-    margin: 0;
-    color: #ccc;
-    text-align: center;
-  }
-</style>

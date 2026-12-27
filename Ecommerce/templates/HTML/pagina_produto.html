@@ -1,100 +1,436 @@
 {% extends "global/base.html" %}
 {% load static %}
 
-{% block content %}
-<link rel="stylesheet" href="{% static "css/produto.css" %}">
+{% block title %}{{ produto.nome }} | Andrômeda Studio 3D{% endblock title %}
 
-<div class="centraliza">
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "css/produto.css" %}?v=7">
+{% endblock extra_css %}
+
+{% block content %}
+<main class="pagina-produto">
+
+  <!-- Breadcrumb Dinâmico -->
+  <div class="produto-wrapper">
+    <nav class="produto-breadcrumb" aria-label="Navegação estrutural">
+      <a href="{% url "app-ecommerce:pagina_inicial" %}">Início</a>
+      <span>/</span>
+      <a href="{% url "app-ecommerce:catalogo" %}">Catálogo</a>
+      <span>/</span>
+      <a href="{% url "app-ecommerce:catalogo" %}?categoria={{ produto.categoria.slug }}">{{ produto.categoria.nome }}</a>
+      <span>/</span>
+      <span class="atual">{{ produto.nome|truncatechars:48 }}</span>
+    </nav>
+  </div>
+
+  <!-- Bloco Principal: Galeria + Detalhes de Compra -->
+  <section class="produto-wrapper produto-hero">
     <div class="container-comprar">
-        <div class="container-imagem">
-            <div id="lista-imagens" class="lista-imagens"></div>
-            <div class="visualizacao">
-                <img src="{% static "img/fusca-teste/imagem1.jpg" %}" id="imagem-grande">
-            </div>
-            <div id="zoom-container" class="zoom-container">
-                <img id="imagem-zoom" src="{% static "img/fusca-teste/imagem1.jpg" %}">
-            </div>
+
+      <!-- Galeria de Imagens Dinâmica -->
+      <div class="container-imagem">
+        <div id="lista-imagens" class="lista-imagens" role="tablist" aria-label="Miniaturas do produto">
+          {% if galeria %}
+            {% for img in galeria %}
+            <button type="button" class="miniatura-btn {% if forloop.first %}ativa{% endif %}" data-src="{{ img.url_imagem }}" data-index="{{ forloop.counter0 }}" aria-label="Ver imagem {{ forloop.counter }}">
+              <img src="{{ img.url_imagem }}" alt="{{ img.legenda|default:produto.nome }}" class="miniatura">
+            </button>
+            {% endfor %}
+          {% else %}
+            <button type="button" class="miniatura-btn ativa" data-src="{{ produto.url_imagem }}" data-index="0" aria-label="Ver imagem principal">
+              <img src="{{ produto.url_imagem }}" alt="{{ produto.nome }}" class="miniatura">
+            </button>
+          {% endif %}
         </div>
 
-        <div class="container-detalhes">
-            <div class="titulo"><p>JINX LEAGUE OF LEGENDS TAMANHO REAL PINTURA FEITA A MAO</p></div>
-            
-            <div class="opcoes">
-                <ul>
-                    <li>teste 1</li>
-                    <li>teste 2</li>
-                    <li>teste 3</li>
-                    <li>teste 4</li>
-                    <li>teste 5</li>
-                </ul>
+        <div class="visualizacao-area">
+          <div class="visualizacao" id="visualizacao-box">
+            <span class="badge-imagem">{{ produto.badge|default:"Impressão 3D Artesanal" }}</span>
+            {% if galeria %}
+              <img src="{{ galeria.0.url_imagem }}" id="imagem-grande" alt="{{ produto.nome }}">
+            {% else %}
+              <img src="{{ produto.url_imagem }}" id="imagem-grande" alt="{{ produto.nome }}">
+            {% endif %}
+            <div id="zoom-lente" class="zoom-lente" aria-hidden="true"></div>
+
+            <button type="button" class="galeria-nav prev" id="btn-img-anterior" aria-label="Imagem anterior">&#10094;</button>
+            <button type="button" class="galeria-nav next" id="btn-img-proxima" aria-label="Próxima imagem">&#10095;</button>
+
+            <button type="button" class="btn-expandir" id="btn-abrir-lightbox" title="Ampliar imagem" aria-label="Ampliar imagem em tela cheia">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+            <span class="contador-imagens" id="contador-imagens">1 / {{ galeria|length|default:1 }}</span>
+          </div>
+
+          <p class="dica-zoom">Passe o mouse para dar zoom ou clique na imagem para tela cheia</p>
+        </div>
+
+        <div id="zoom-container" class="zoom-container" aria-hidden="true">
+          {% if galeria %}
+            <img id="imagem-zoom" src="{{ galeria.0.url_imagem }}" alt="">
+          {% else %}
+            <img id="imagem-zoom" src="{{ produto.url_imagem }}" alt="">
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Painel de Detalhes e Compra Dinâmico -->
+      <div class="container-detalhes">
+        <div class="detalhes-topo">
+          <span class="tag-categoria">{{ produto.franquia|upper }} • {{ produto.categoria.nome|upper }}</span>
+          <div class="acoes-rapidas">
+            <button type="button" class="btn-icone" id="btn-favoritar" title="Salvar nos favoritos" aria-label="Salvar nos favoritos" aria-pressed="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            <button type="button" class="btn-icone" id="btn-compartilhar" title="Copiar link do produto" aria-label="Compartilhar produto">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <h1 class="produto-titulo">{{ produto.nome }}</h1>
+
+        <div class="produto-avaliacao-sku">
+          <a href="#aba-avaliacoes" class="avaliacao-resumo" id="link-avaliacoes">
+            <span class="estrelas" aria-label="{{ produto.nota_media }} de 5 estrelas">★★★★★</span>
+            <span class="nota">{{ produto.nota_media }}</span>
+            <span class="total-avaliacoes">({{ total_avaliacoes_exibidas }} avaliações)</span>
+          </a>
+          <span class="separador">•</span>
+          <span class="sku-texto">Cód: {{ produto.sku }}</span>
+          <span class="badge-producao">Sob encomenda ({{ produto.prazo_producao }})</span>
+        </div>
+
+        <p class="resumo-curto-produto">{{ produto.descricao_curta }}</p>
+
+        <!-- Bloco de Preço Dinâmico -->
+        <div class="bloco-preco"
+             id="bloco-preco-dados"
+             data-desconto-pct="{{ produto.desconto_percentual }}"
+             data-preco-inicial="{{ produto.preco|floatformat:2 }}">
+          <div class="preco-antigo-linha">
+            <span class="preco-antigo" id="preco-antigo">R$ {{ produto.preco_antigo }}</span>
+            <span class="badge-desconto">{{ produto.desconto_percentual }}% OFF</span>
+          </div>
+          <div class="preco-atual-linha">
+            <strong class="preco-atual" id="preco-atual">R$ {{ produto.preco }}</strong>
+            <span class="preco-pix" id="preco-pix">ou <strong>R$ {{ produto.preco_pix }}</strong> no Pix (5% OFF)</span>
+          </div>
+          <p class="preco-parcelas" id="preco-parcelas">Em até <strong>10x de R$ {{ produto.parcela_10x }}</strong> sem juros no cartão</p>
+        </div>
+
+        <!-- Formulário Real de Compra / Carrinho -->
+        <form id="form-compra-produto" action="{% url "app-ecommerce:adicionar_carrinho" produto.slug %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="escala_cod" id="input-escala-cod" value="1_6">
+          <input type="hidden" name="acabamento_cod" id="input-acabamento-cod" value="pintado">
+          <input type="hidden" name="comprar_agora" id="input-comprar-agora" value="0">
+
+          <!-- Opções de Escala -->
+          <div class="opcoes-grupo">
+            <div class="opcao-cabecalho">
+              <span class="opcao-label">Escala / Tamanho:</span>
+              <strong class="opcao-selecionada" id="label-escala">Padrão ({{ produto.dimensoes }})</strong>
             </div>
-            
-            <div class="preco">
-                <h2>R$ 499,00</h2>
+            <div class="opcoes-lista" id="opcoes-escala" role="radiogroup" aria-label="Escolha a escala">
+              <button type="button" class="opcao-btn" data-cod="1_10" data-escala="Compacta 1/10 (~30 cm)" data-dimensao="15x14x30cm" data-peso="450g" data-preco="{{ produto.preco_escala_1_10|floatformat:0 }}">
+                1/10 <small>Compacta</small>
+              </button>
+              <button type="button" class="opcao-btn" data-cod="1_8" data-escala="Média 1/8 (~40 cm)" data-dimensao="20x18x40cm" data-peso="780g" data-preco="{{ produto.preco_escala_1_8|floatformat:0 }}">
+                1/8 <small>Média</small>
+              </button>
+              <button type="button" class="opcao-btn selecionada" data-cod="1_6" data-escala="Padrão ({{ produto.dimensoes }})" data-dimensao="{{ produto.dimensoes }}" data-peso="{{ produto.peso_estimado }}" data-preco="{{ produto.preco|floatformat:2 }}">
+                1/6 <small>Padrão</small>
+              </button>
+              <button type="button" class="opcao-btn" data-cod="1_4" data-escala="Colecionador 1/4 (~65 cm)" data-dimensao="32x30x65cm" data-peso="2,1kg" data-preco="{{ produto.preco_escala_1_4|floatformat:0 }}">
+                1/4 <small>VIP</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Opções de Acabamento -->
+          <div class="opcoes-grupo" style="margin-top: 14px;">
+            <div class="opcao-cabecalho">
+              <span class="opcao-label">Acabamento:</span>
+              <strong class="opcao-selecionada" id="label-acabamento">{{ produto.tinta_usada }}</strong>
+            </div>
+            <div class="opcoes-lista" id="opcoes-acabamento" role="radiogroup" aria-label="Escolha o acabamento">
+              <button type="button" class="opcao-btn" data-cod="primer" data-acabamento="Sem Pintura (Primer Cinza - DIY)" data-adicional="-{{ produto.desconto_primer|floatformat:0 }}" data-tinta="Primer automotivo cinza (pronto para pintar)">
+                Sem Pintura (-R$ {{ produto.desconto_primer|floatformat:0 }})
+              </button>
+              <button type="button" class="opcao-btn selecionada" data-cod="pintado" data-acabamento="{{ produto.tinta_usada }}" data-adicional="0" data-tinta="{{ produto.tinta_usada }}">
+                Pintura à Mão
+              </button>
+              <button type="button" class="opcao-btn" data-cod="premium_led" data-acabamento="Pintura Premium + Base LED" data-adicional="{{ produto.adicional_premium|floatformat:0 }}" data-tinta="Pintura aerografada + verniz UV + Base LED">
+                Premium + LED (+R$ {{ produto.adicional_premium|floatformat:0 }})
+              </button>
+            </div>
+          </div>
+
+          <!-- Quantidade e Botões de Ação -->
+          <div class="compra-acoes-box" style="margin-top: 18px;">
+            <div class="quantidade-seletor" aria-label="Quantidade">
+              <button type="button" class="qtd-btn" id="btn-qtd-menos" aria-label="Diminuir quantidade">−</button>
+              <input type="number" name="quantidade" id="input-quantidade" value="1" min="1" max="10" readonly aria-label="Quantidade selecionada">
+              <button type="button" class="qtd-btn" id="btn-qtd-mais" aria-label="Aumentar quantidade">+</button>
             </div>
 
             <div class="comprar-carrinho">
-                <button class="carrinho">ADICIONAR AO CARRINHO</button>
-                <button class="comprar">COMPRAR</button>
+              <button type="submit" class="comprar" id="btn-comprar-agora">COMPRAR AGORA</button>
+              <button type="submit" class="carrinho" id="btn-add-carrinho">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                ADICIONAR AO CARRINHO
+              </button>
             </div>
-            </div>
+          </div>
+        </form>
+
+        <a href="https://wa.me/5513988281282?text=Ol%C3%A1!%20Tenho%20interesse%20no%20produto%20{{ produto.nome|urlencode }}%20(C%C3%B3d:%20{{ produto.sku|urlencode }})." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-personalizado">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          Quer este modelo em outro tamanho ou pose personalizada? Fale no WhatsApp
+        </a>
+
+        <!-- Simulador de Frete -->
+        <div class="frete-box">
+          <label for="input-cep" class="frete-titulo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            Calcular frete e prazo
+          </label>
+          <div class="frete-form">
+            <input type="text" id="input-cep" placeholder="Digite seu CEP (00000-000)" maxlength="9" inputmode="numeric">
+            <button type="button" id="btn-calcular-frete">Calcular</button>
+          </div>
+          <p class="frete-destaque-primeira">🎁 <strong>1ª compra:</strong> Frete grátis + brinde exclusivo Andrômeda Studio!</p>
+          <div id="frete-resultado" class="frete-resultado" hidden></div>
         </div>
+
+        <!-- Selos de Garantia -->
+        <div class="garantias-grid">
+          <div class="garantia-item">
+            <span class="garantia-icone">📦</span>
+            <div>
+              <strong>Embalagem Blindada</strong>
+              <small>Proteção reforçada anti-impacto</small>
+            </div>
+          </div>
+          <div class="garantia-item">
+            <span class="garantia-icone">🎨</span>
+            <div>
+              <strong>Acabamento Artesanal</strong>
+              <small>Lixamento e pintura manual detalhada</small>
+            </div>
+          </div>
+          <div class="garantia-item">
+            <span class="garantia-icone">🛡️</span>
+            <div>
+              <strong>Garantia de Envio</strong>
+              <small>Reposição em caso de avaria no transporte</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Descrição, Cuidados, Avaliações e Ficha Técnica -->
+  <section class="produto-wrapper container-descricao">
+    <div class="descricao-coluna-principal">
+      <div class="abas-nav" role="tablist">
+        <button type="button" class="aba-btn ativa" data-aba="descricao" role="tab" aria-selected="true">Descrição do Produto</button>
+        <button type="button" class="aba-btn" data-aba="cuidados" role="tab" aria-selected="false">Cuidados &amp; Produção</button>
+        <button type="button" class="aba-btn" data-aba="avaliacoes" id="aba-avaliacoes" role="tab" aria-selected="false">Avaliações ({{ total_avaliacoes_exibidas }})</button>
+      </div>
+
+      <!-- Aba Descrição Dinâmica -->
+      <div class="aba-conteudo ativa" id="conteudo-descricao" role="tabpanel">
+        <h2>{{ produto.nome }}</h2>
+        {{ produto.descricao|linebreaks }}
+
+        {% if produto.destaques_itens %}
+        <div class="destaques-produto">
+          <h3>Destaques desta peça:</h3>
+          <ul>
+            {% for item in produto.destaques_itens %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Aba Cuidados -->
+      <div class="aba-conteudo" id="conteudo-cuidados" role="tabpanel">
+        <h2>Prazo de Produção e Cuidados com sua Peça 3D</h2>
+        <p>
+          Como nossas esculturas são produzidas e pintadas artesanalmente sob demanda na <strong>Andrômeda Studio</strong>, o prazo médio de fabricação e cura do verniz para este item é de <strong>{{ produto.prazo_producao }}</strong> antes da postagem.
+        </p>
+        <div class="destaques-produto">
+          <h3>Recomendações de conservação:</h3>
+          <ul>
+            <li>Evite exposição direta e prolongada ao sol forte ou fontes de calor acima de 55°C.</li>
+            <li>Para limpeza, utilize apenas pincel macio, espanador ou pano seco de microfibra.</li>
+            <li>Não utilize álcool, acetona ou solventes sobre a pintura artesanal.</li>
+            <li>Manuseie preferencialmente pela base para proteger partes finas e acessórios.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Aba Avaliações Dinâmica + Formulário -->
+      <div class="aba-conteudo" id="conteudo-avaliacoes" role="tabpanel">
+        <div class="avaliacoes-header">
+          <div class="nota-grande">
+            <strong>{{ produto.nota_media }}</strong>
+            <span class="estrelas">★★★★★</span>
+            <small>Baseado em {{ total_avaliacoes_exibidas }} avaliações</small>
+          </div>
+          <div class="avaliacoes-barras">
+            <div class="barra-item"><span>5★</span><div class="barra-trilha"><div class="barra-fill" style="width: {{ pct_5 }}%"></div></div><span>{{ pct_5 }}%</span></div>
+            <div class="barra-item"><span>4★</span><div class="barra-trilha"><div class="barra-fill" style="width: {{ pct_4 }}%"></div></div><span>{{ pct_4 }}%</span></div>
+            <div class="barra-item"><span>3★</span><div class="barra-trilha"><div class="barra-fill" style="width: {{ pct_3 }}%"></div></div><span>{{ pct_3 }}%</span></div>
+          </div>
+        </div>
+
+        <div class="lista-avaliacoes">
+          {% for av in avaliacoes %}
+          <article class="avaliacao-card">
+            <div class="avaliacao-topo">
+              <strong>{{ av.autor }}</strong>
+              <span class="estrelas">{{ av.estrelas_texto }}</span>
+              <span class="avaliacao-data">{% if av.verificada %}Compra verificada • {% endif %}{{ av.data_exibicao }}</span>
+            </div>
+            <p>{{ av.comentario }}</p>
+          </article>
+          {% empty %}
+          <p>Este produto ainda não possui comentários escritos. Seja o primeiro a avaliar!</p>
+          {% endfor %}
+        </div>
+
+        <!-- Formulário para publicar nova avaliação -->
+        <form class="form-nova-avaliacao" action="{% url "app-ecommerce:avaliar_produto" produto.slug %}" method="post">
+          {% csrf_token %}
+          <h3>Avaliar este produto</h3>
+          <div class="form-av-linha">
+            <input type="text" name="autor" placeholder="Seu nome" required maxlength="80">
+            <select name="nota" aria-label="Nota">
+              <option value="5" selected>★★★★★ (5 - Excelente)</option>
+              <option value="4">★★★★☆ (4 - Muito bom)</option>
+              <option value="3">★★★☆☆ (3 - Bom)</option>
+              <option value="2">★★☆☆☆ (2 - Regular)</option>
+              <option value="1">★☆☆☆☆ (1 - Ruim)</option>
+            </select>
+          </div>
+          <textarea name="comentario" rows="3" placeholder="Conte o que achou do acabamento, pintura ou embalagem..." required maxlength="800"></textarea>
+          <button type="submit" class="btn-enviar-avaliacao">Publicar Avaliação</button>
+        </form>
+      </div>
     </div>
 
-    <div class='container-descricao centraliza'>
-        <div class="descricao-texto">
-            <h2>DESCRIÇÃO DO PRODUTO:</h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Earum dignissimos cupiditate unde ex sunt deserunt, tempora distinctio inventore assumenda aliquid. Nisi ipsum laboriosam amet, ipsam eaque magni error aut ipsa!
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quae provident perspiciatis possimus similique recusandae cupiditate saepe dolores alias suscipit, odio eum omnis asperiores vitae quod at esse explicabo inventore amet? Facere expedita dicta magni voluptates laudantium, vero voluptate nostrum. Molestiae adipisci cumque maiores, ducimus quia officiis veritatis laboriosam quo quam et porro autem alias recusandae mollitia. Quod, itaque. Beatae, quasi magnam, nihil quaerat obcaecati tempore qui dolore fugiat dolorem error veniam quisquam similique. Sit adipisci quo enim laudantium? Inventore, natus, id nesciunt sed accusantium quod quaerat officia odit officiis, quisquam cupiditate blanditiis dolor! Ipsa sapiente et nostrum consequuntur eum reprehenderit minus totam doloribus enim delectus, in dicta sint dolorem? Magni sit recusandae non velit perferendis, rerum, at nihil nisi ipsam hic, cumque eum quas tenetur sapiente officia similique? Quibusdam soluta itaque unde distinctio voluptas sit veritatis excepturi quam, tempora temporibus expedita hic rem, fugit at magni eos doloribus deserunt possimus?
-            </p>
-        </div>
-        <div class="descricao-materiais">
-            <h2>Materiais usados</h2>
-            <ul>
-                <li><span>IMPRESSO:</span> EM FDM</li>
-                <li><span>MATERIAL:</span> PLA</li>
-                <li><span>TINTA USADA:</span> TINTA ACRILEX</li>
-                <li><span>IMPRESSORA USADA:</span> IMPRESSORA BAMBU LAB</li>
-                <li><span>DIMENSÔES:</span> 25x23x50cm</li>
-            </ul>
-        </div>
+    <!-- Ficha Técnica / Materiais Usados Dinâmica -->
+    <aside class="descricao-materiais">
+      <h2>Ficha Técnica &amp; Materiais</h2>
+      <ul>
+        <li>
+          <span class="spec-label">FRANQUIA</span>
+          <span class="spec-valor">{{ produto.franquia }}</span>
+        </li>
+        <li>
+          <span class="spec-label">IMPRESSÃO</span>
+          <span class="spec-valor">{{ produto.tipo_impressao }}</span>
+        </li>
+        <li>
+          <span class="spec-label">MATERIAL</span>
+          <span class="spec-valor">{{ produto.material }}</span>
+        </li>
+        <li>
+          <span class="spec-label">TINTA USADA</span>
+          <span class="spec-valor" id="spec-tinta">{{ produto.tinta_usada }}</span>
+        </li>
+        <li>
+          <span class="spec-label">IMPRESSORA</span>
+          <span class="spec-valor">{{ produto.impressora }}</span>
+        </li>
+        <li>
+          <span class="spec-label">DIMENSÕES</span>
+          <span class="spec-valor" id="spec-dimensoes">{{ produto.dimensoes }}</span>
+        </li>
+        <li>
+          <span class="spec-label">PESO ESTIMADO</span>
+          <span class="spec-valor" id="spec-peso">{{ produto.peso_estimado }}</span>
+        </li>
+        <li>
+          <span class="spec-label">PRODUÇÃO</span>
+          <span class="spec-valor">{{ produto.prazo_producao }}</span>
+        </li>
+      </ul>
+      <div class="nota-artesanal">
+        ℹ️ Por se tratar de um produto impresso em 3D com pintura artesanal, pequenas variações sutis de tonalidade tornam cada unidade exclusiva.
+      </div>
+    </aside>
+  </section>
+
+  <!-- Produtos Relacionados Dinâmicos -->
+  <section class="produto-wrapper secao-relacionados">
+    <div class="relacionados-topo">
+      <h2>Você também pode gostar</h2>
+      <a href="{% url "app-ecommerce:catalogo" %}" class="ver-todos-link">Ver catálogo completo ({{ outros_produtos|length }} produtos) →</a>
     </div>
 
-    <div class="secao-recentes centraliza">
-        <div class="recente">
-            <div class="item">
-                <img src="{% static "img/rockbalboa.webp" %}" alt="">
-                <div class="nome-item">TESTE</div>
-            </div>
-            <div class="item">
-                <img src="{% static "img/rockbalboa.webp" %}" alt="">
-                <div class="nome-item">TESTE</div>
-            </div>
-            <div class="item">
-                <img src="{% static "img/rockbalboa.webp" %}" alt="">
-                <div class="nome-item">TESTE</div>
-            </div>
-            <div class="item">
-                <img src="{% static "img/rockbalboa.webp" %}" alt="">
-                <div class="nome-item">TESTE</div>
-            </div>
-            <div class="item">
-                <img src="{% static "img/rockbalboa.webp" %}" alt="">
-                <div class="nome-item">TESTE</div>
-            </div>
-            <div class="item">
-                <img src="{% static "img/rockbalboa.webp" %}" alt="">
-                <div class="nome-item">TESTE</div>
-            </div>
-            <div class="item">
-                <img src="{% static "img/rockbalboa.webp" %}" alt="">
-                <div class="nome-item">TESTE</div>
-            </div>
+    <div class="grid-relacionados">
+      {% for rel in relacionados %}
+      <a href="{{ rel.get_absolute_url }}" class="card-relacionado">
+        <div class="card-img-box">
+          {% if rel.badge %}<span class="card-badge {% if rel.destaque_novidade %}destaque{% endif %}">{{ rel.badge }}</span>{% endif %}
+          <img src="{{ rel.url_imagem }}" alt="{{ rel.nome }}">
         </div>
+        <div class="card-info">
+          <span class="card-cat">{{ rel.franquia }} • {{ rel.categoria.nome }}</span>
+          <h3>{{ rel.nome|truncatechars:50 }}</h3>
+          <div class="card-preco">R$ {{ rel.preco }}</div>
+          <span class="card-cta">Ver produto</span>
+        </div>
+      </a>
+      {% endfor %}
     </div>
 
+  </section>
+
+</main>
+
+<!-- Modal Lightbox de Imagem em Tela Cheia -->
+<div id="lightbox-modal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-label="Visualização ampliada da imagem">
+  <button type="button" class="lightbox-fechar" id="lightbox-fechar" aria-label="Fechar visualização">&times;</button>
+  <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Imagem anterior">&#10094;</button>
+  <img id="lightbox-img" src="" alt="Imagem ampliada do produto">
+  <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Próxima imagem">&#10095;</button>
+  <div class="lightbox-contador" id="lightbox-contador">1 / {{ galeria|length|default:1 }}</div>
 </div>
 
-<script src="{% static "js/home.js" %}"></script>
-<script src="{% static "js/produto.js" %}"></script>
+<!-- Toast de Feedback -->
+<div id="produto-toast" class="produto-toast" role="status" aria-live="polite"></div>
+
+<script src="{% static "js/home.js" %}?v=4"></script>
+<script src="{% static "js/produto.js" %}?v=4"></script>
 {% endblock content %}

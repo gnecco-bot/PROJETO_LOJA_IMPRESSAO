@@ -1,0 +1,157 @@
+{% extends "global/base.html" %}
+{% load static %}
+
+{% block title %}Catálogo de Produtos 3D | Andrômeda Studio{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "css/loja.css" %}?v=1">
+{% endblock extra_css %}
+
+{% block content %}
+<main class="loja-pagina">
+
+  <section class="loja-banner-topo">
+    <div class="loja-container">
+      <span class="loja-eyebrow">ANDRÔMEDA STUDIO • CATÁLOGO DINÂMICO</span>
+      <h1>
+        {% if categoria_ativa %}
+          {{ categoria_ativa.nome }}
+        {% elif busca %}
+          Resultados para "{{ busca }}"
+        {% else %}
+          Catálogo Completo de Impressão 3D
+        {% endif %}
+      </h1>
+      <p>
+        {% if categoria_ativa and categoria_ativa.descricao %}
+          {{ categoria_ativa.descricao }}
+        {% else %}
+          Action figures pintadas à mão, máscaras cosplay 1:1, dioramas iluminados, suportes gamer e projetos personalizados.
+        {% endif %}
+      </p>
+    </div>
+  </section>
+
+  <section class="loja-container catalogo-layout">
+
+    <!-- Sidebar de Filtros -->
+    <aside class="catalogo-filtros">
+      <div class="filtro-bloco">
+        <h3><i class="fa-solid fa-layer-group"></i> Categorias</h3>
+        <ul class="filtro-lista">
+          <li>
+            <a href="{% url "app-ecommerce:catalogo" %}{% if busca %}?q={{ busca|urlencode }}{% endif %}" class="{% if not categoria_ativa and not tema_ativo %}ativo{% endif %}">
+              <span>Todas as Peças</span>
+            </a>
+          </li>
+          {% for cat in categorias %}
+          <li>
+            <a href="{% url "app-ecommerce:catalogo" %}?categoria={{ cat.slug }}{% if busca %}&amp;q={{ busca|urlencode }}{% endif %}" class="{% if categoria_ativa and categoria_ativa.id == cat.id %}ativo{% endif %}">
+              <span><i class="{{ cat.icone }}"></i> {{ cat.nome }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="filtro-bloco">
+        <h3><i class="fa-solid fa-gamepad"></i> Filtros</h3>
+        <div class="filtro-tags">
+          <a href="{% url "app-ecommerce:catalogo" %}?tema=games" class="tag-pill {% if tema_ativo == 'games' %}ativo{% endif %}">Games 3D</a>
+          <a href="{% url "app-ecommerce:catalogo" %}?tema=comics" class="tag-pill {% if tema_ativo == 'comics' %}ativo{% endif %}">Marvel &amp; DC</a>
+          <a href="{% url "app-ecommerce:catalogo" %}?tema=gabinetes" class="tag-pill {% if tema_ativo == 'gabinetes' %}ativo{% endif %}">Setup Gamer</a>
+          <a href="{% url "app-ecommerce:catalogo" %}?tema=filmes" class="tag-pill {% if tema_ativo == 'filmes' %}ativo{% endif %}">Clássicos</a>
+          <a href="{% url "app-ecommerce:catalogo" %}?tema=personalizados" class="tag-pill {% if tema_ativo == 'personalizados' %}ativo{% endif %}">Sob Medida</a>
+        </div>
+      </div>
+
+      <div class="filtro-cta-card">
+        <strong>Não achou seu personagem?</strong>
+        <p>Envie sua referência ou arquivo STL e produzimos sob encomenda!</p>
+        <a href="https://wa.me/5513988281282" target="_blank" rel="noopener noreferrer" class="btn-loja-whats">
+          <i class="fab fa-whatsapp"></i> Solicitar no WhatsApp
+        </a>
+      </div>
+    </aside>
+
+    <!-- Grade Principal de Produtos -->
+    <div class="catalogo-conteudo">
+
+      <div class="catalogo-barra-topo">
+        <div class="catalogo-contagem">
+          Exibindo <strong>{{ total_resultados }}</strong> {% if total_resultados == 1 %}produto{% else %}produtos{% endif %}
+          {% if busca or categoria_ativa or tema_ativo %}
+            <a href="{% url "app-ecommerce:catalogo" %}" class="limpar-filtros">Limpar filtros ×</a>
+          {% endif %}
+        </div>
+
+        <form method="get" action="{% url "app-ecommerce:catalogo" %}" class="catalogo-ordenacao">
+          {% if busca %}<input type="hidden" name="q" value="{{ busca }}">{% endif %}
+          {% if categoria_ativa %}<input type="hidden" name="categoria" value="{{ categoria_ativa.slug }}">{% endif %}
+          {% if tema_ativo %}<input type="hidden" name="tema" value="{{ tema_ativo }}">{% endif %}
+          <label for="select-ordem">Ordenar por:</label>
+          <select name="ordem" id="select-ordem" onchange="this.form.submit()">
+            <option value="destaques" {% if ordem_ativa == 'destaques' %}selected{% endif %}>Mais Relevantes</option>
+            <option value="recentes" {% if ordem_ativa == 'recentes' %}selected{% endif %}>Recém Lançados</option>
+            <option value="populares" {% if ordem_ativa == 'populares' %}selected{% endif %}>Mais Populares</option>
+            <option value="avaliados" {% if ordem_ativa == 'avaliados' %}selected{% endif %}>Mais Avaliados</option>
+            <option value="menor_preco" {% if ordem_ativa == 'menor_preco' %}selected{% endif %}>Menor Preço</option>
+            <option value="maior_preco" {% if ordem_ativa == 'maior_preco' %}selected{% endif %}>Maior Preço</option>
+            <option value="nome" {% if ordem_ativa == 'nome' %}selected{% endif %}>Nome (A–Z)</option>
+          </select>
+        </form>
+      </div>
+
+      {% if produtos %}
+      <div class="catalogo-grid">
+        {% for prod in produtos %}
+        <article class="prod-card">
+          <a href="{{ prod.get_absolute_url }}" class="prod-card-img">
+            {% if prod.badge %}<span class="prod-card-badge">{{ prod.badge }}</span>{% endif %}
+            <span class="prod-card-desc">-{{ prod.desconto_percentual }}%</span>
+            <img src="{{ prod.url_imagem }}" alt="{{ prod.nome }}">
+          </a>
+
+          <div class="prod-card-body">
+            <div class="prod-card-meta">
+              <span class="prod-franquia">{{ prod.franquia }}</span>
+              <span class="prod-nota">★ {{ prod.nota_media }}</span>
+            </div>
+
+            <h2><a href="{{ prod.get_absolute_url }}">{{ prod.nome }}</a></h2>
+            <p class="prod-resumo">{{ prod.descricao_curta|truncatechars:90 }}</p>
+
+            <div class="prod-card-precos">
+              <small class="prod-antigo">De R$ {{ prod.preco_antigo }}</small>
+              <div class="prod-atual">R$ {{ prod.preco }}</div>
+              <span class="prod-pix">R$ {{ prod.preco_pix }} no Pix ou 10x de R$ {{ prod.parcela_10x }}</span>
+            </div>
+
+            <div class="prod-card-acoes">
+              <a href="{{ prod.get_absolute_url }}" class="btn-ver-detalhes">Ver Página</a>
+              <form action="{% url "app-ecommerce:adicionar_carrinho" prod.slug %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-rapido-carrinho" title="Adicionar ao carrinho">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="estado-vazio">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h2>Nenhum modelo encontrado</h2>
+        <p>Tente buscar por outro termo ou explore todas as categorias do nosso estúdio.</p>
+        <a href="{% url "app-ecommerce:catalogo" %}" class="btn-primario-loja">Ver Todos os Produtos</a>
+      </div>
+      {% endif %}
+
+    </div>
+  </section>
+
+</main>
+<script src="{% static "js/home.js" %}?v=4"></script>
+{% endblock content %}

@@ -1,340 +1,473 @@
 {% extends "global/base.html" %}
 {% load static %}
 
-{% block content %}
+{% block title %}Andrômeda Studio 3D — Impressão 3D, Figures e Colecionáveis{% endblock title %}
 
-<div class="carrossel-container">
-    <button class="anterior">&#10094;</button>
+{% block content %}
+<main class="pagina-inicial">
+
+  <!-- CARROSSEL DE BANNERS TEMÁTICOS ANDRÔMEDA STUDIO -->
+  <section class="carrossel-container" aria-label="Banners em destaque">
+    <button type="button" class="anterior" aria-label="Banner anterior">&#10094;</button>
     <div class="carrossel">
 
       <div class="nivel">
-        <div class="item">
-          <a href=""><img src="{% static "img/banner1.webp" %}"></a>
+        <div class="hero-slide">
+          <img src="{% static "img/banner-andromeda-1.jpg" %}?v=3" alt="Figures 3D pintadas à mão de Kratos (God of War) e Ghost (COD Warzone)" class="hero-slide-bg">
+          <div class="hero-slide-gradiente"></div>
+          <div class="hero-slide-conteudo">
+            <span class="hero-eyebrow">COLEÇÃO GAMES &amp; CULTURA POP</span>
+            <h2>Action Figures em 3D <span>Pintadas à Mão</span></h2>
+            <p>Kratos, Ghost (Warzone), CS 2, Jinx, Fortnite e muito mais — esculturas colecionáveis com acabamento artesanal em múltiplas escalas.</p>
+            <div class="hero-botoes">
+              <a href="{% url "app-ecommerce:catalogo" %}" class="hero-btn-primario">Explorar Catálogo ({{ total_produtos }})</a>
+              <a href="#section-games" class="hero-btn-secundario">Vitrine Games 3D</a>
+            </div>
+          </div>
         </div>
       </div>
-      
+
       <div class="nivel">
-        <div class="item">
-          <a href=""><img src="{% static "img/banner2.webp" %}"></a>
+        <div class="hero-slide">
+          <img src="{% static "img/banner-andromeda-2.jpg" %}?v=2" alt="Impressora 3D imprimindo busto do Kratos ao lado de figure tática de CS:GO" class="hero-slide-bg">
+          <div class="hero-slide-gradiente"></div>
+          <div class="hero-slide-conteudo">
+            <span class="hero-eyebrow">ALTA PRECISÃO • BAMBU LAB</span>
+            <h2>Da Impressora 3D <span>Para a Sua Coleção</span></h2>
+            <p>Impressão de alta definição, pós-processamento cuidadoso e pintura artesanal com tintas Acrilex e verniz protetor.</p>
+            <div class="hero-botoes">
+              <a href="#destaques" class="hero-btn-primario">Conhecer Novidades</a>
+              <a href="https://wa.me/5513988281282" target="_blank" rel="noopener noreferrer" class="hero-btn-secundario">Pedir Orçamento</a>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="nivel">
-        <div class="item">
-          <a href=""><img src="{% static "img/banner3.webp" %}"></a>
-        </div>
-      </div>
-
-    </div>
-    <button class="proximo">&#10095;</button>
-</div>
-
-<section class="destaque">
-  <h2>Novidades 🔥</h2>
-  <div class="destaque-novidades">
-    <a href="{% url "app-ecommerce:pagina_produto" %}" class="item">
-      <img src="{% static "img/rockbalboa.webp" %}" alt="">
-      <div class="nome-item">ADICIONAR AO CARRINHO</div>
-      <div class="destaque-nome-curto">
-        <p>Rock BALBOA FILME NETFLIX escala 1/10 </p>
-        <span class="destaque-item-valor">R$ 29.99</span>
-      </div>
-    </a>
-
-    <div class="item">
-      <img src="{% static "img/rockbalboa.webp" %}" alt="">
-      <div class="nome-item">ADICIONAR AO CARRINHO</div>
-      <div class="destaque-nome-curto">
-        <p>Rock BALBOA FILME NETFLIX escala 1/10 </p>
-        <span class="destaque-item-valor">R$ 29.99</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <img src="{% static "img/rockbalboa.webp" %}" alt="">
-      <div class="nome-item">ADICIONAR AO CARRINHO</div>
-      <div class="destaque-nome-curto">
-        <p>Rock BALBOA FILME NETFLIX escala 1/10 </p>
-        <span class="destaque-item-valor">R$ 29.99</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <img src="{% static "img/rockbalboa.webp" %}" alt="">
-      <div class="nome-item">ADICIONAR AO CARRINHO</div>
-      <div class="destaque-nome-curto">
-        <p>Rock BALBOA FILME NETFLIX escala 1/10 </p>
-        <span class="destaque-item-valor">R$ 29.99</span>
-      </div>
-    </div>
-
-  </div>
-  <div class="destaque-ver-mais"><button>Ver mais...</button></div>
-
-
-  <div class="secao-recentes">
-    <h2>RECEM LANÇADOS</h2>
-    <div class="recente">
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-    </div>
-    <div class="recente">
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-      <div class="item">
-        <img src="{% static "img/rockbalboa.webp" %}" alt="">
-        <div class="nome-item">TESTE</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section-games">
-  <div class="titulo-secao-games">
-    <h1>GAMES 3D</h1>
-  </div>
-  <nav class="games-nav">
-    <a class="cs" onclick="gameClick('cs')">CS 2</a>
-    <a class="god" onclick="gameClick('god')">GOD</a>
-    <a class="tf" onclick="gameClick('tf')">TF 2</a>
-    <a class="hollow" onclick="gameClick('hollow')">HOLLOW</a>
-    <a class="lol" onclick="gameClick('lol')">LOL</a>
-    <a class="valorant" onclick="gameClick('valorant')">VALORANT</a>
-    <a class="cod" onclick="gameClick('cod')">COD</a>
-    <a class="fortnite" onclick="gameClick('fortnite')">FORTNITE</a>
-  </nav>
-  <div id="conteudo_game">
-    <div class="titulo">
-      <img src="https://logodownload.org/wp-content/uploads/2025/01/cs-2-logo.png" alt="">
-    </div>
-    <div class="container">
-      <div class="banner">
-        <img src="https://cdn2.steamgriddb.com/thumb/bf0ff26ebab44b083822745e7422ab00.jpg" alt="">
-      </div>
-      <div class="itens">
-        <nav>
-          <a href="#section-games" onclick="navCs('figures')">FIGURES</a>
-          <a href="#section-games" onclick="navCs('maquetes')">MAQUETES</a>
-          <a href="#section-games" onclick="navCs('mascaras')">MASCARAS</a>
-        </nav>
-        <div class='itens-conteudo' id="itens-conteudo">
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
+        <div class="hero-slide">
+          <img src="{% static "img/banner-andromeda-3.jpg" %}?v=2" alt="Figure Fortnite com Lhama, diorama CS:GO e máscara COD Warzone impressos em 3D" class="hero-slide-bg">
+          <div class="hero-slide-gradiente"></div>
+          <div class="hero-slide-conteudo">
+            <span class="hero-eyebrow">PROJETOS SOB ENCOMENDA</span>
+            <h2>Dioramas, Maquetes &amp; <span>Máscaras 3D</span></h2>
+            <p>Do cosplay 1:1 aos dioramas iluminados e gabinetes customizados: criamos peças exclusivas sob medida.</p>
+            <div class="hero-botoes">
+              <a href="{% url "app-ecommerce:catalogo" %}?categoria=personalizados" class="hero-btn-primario">Ver Personalizados</a>
+              <a href="#section-gabinetes" class="hero-btn-secundario">Gabinetes Custom</a>
             </div>
-            <p>ROMANOV</p>
-          </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>TERRORISTA</p>
-          </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>TIKEN</p>
-          </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>FIGURE</p>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="section-comics">
-  <div class="titulo-secao-comics">
-    <h1>COMICS 3D</h1>
-  </div>
-  <nav class="comics-nav">
-    <a class="marvel" onclick="comicClick('marvel')">MARVEL</a>
-    <a class="dc" onclick="comicClick('dc')">DC</a>
-  </nav>
-  <div id="conteudo_comic">
-    <div class="titulo">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Marvel_Logo.svg" alt="">
     </div>
-    <div class="container">
-      <div class="itens">
-        <nav>
-          <a href="#section-games" onclick="navCs('figures')">FIGURES</a>
-          <a href="#section-games" onclick="navCs('maquetes')">MAQUETES</a>
-          <a href="#section-games" onclick="navCs('mascaras')">MASCARAS</a>
-        </nav>
-        <div class='itens-conteudo' id="itens-conteudo">
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>ROMANOV</p>
+    <button type="button" class="proximo" aria-label="Próximo banner">&#10095;</button>
+    <div class="carrossel-indicadores" id="carrossel-indicadores" aria-label="Selecionar banner">
+      <button type="button" class="indicador ativo" data-slide="0" aria-label="Ir para banner 1"></button>
+      <button type="button" class="indicador" data-slide="1" aria-label="Ir para banner 2"></button>
+      <button type="button" class="indicador" data-slide="2" aria-label="Ir para banner 3"></button>
+    </div>
+  </section>
+
+  <!-- FAIXA DE BENEFÍCIOS -->
+  <section class="faixa-beneficios" aria-label="Diferenciais da loja">
+    <div class="beneficios-grid">
+      <div class="beneficio-item">
+        <span class="beneficio-icone">🎁</span>
+        <div>
+          <strong>Frete Grátis + Brinde</strong>
+          <small>Na sua primeira compra</small>
+        </div>
+      </div>
+      <div class="beneficio-item">
+        <span class="beneficio-icone">🖨️</span>
+        <div>
+          <strong>Impressão 3D Premium</strong>
+          <small>Alta definição em Bambu Lab</small>
+        </div>
+      </div>
+      <div class="beneficio-item">
+        <span class="beneficio-icone">🎨</span>
+        <div>
+          <strong>Pintura Feita à Mão</strong>
+          <small>Acabamento artesanal único</small>
+        </div>
+      </div>
+      <div class="beneficio-item">
+        <span class="beneficio-icone">📦</span>
+        <div>
+          <strong>Envio Seguro</strong>
+          <small>Embalagem reforçada para todo o Brasil</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES DINÂMICOS: NOVIDADES (ROLAGEM LENTA AUTOMÁTICA + MOUSE, ATÉ 20 ITENS) -->
+  <section class="destaque" id="destaques">
+    <div class="home-wrapper">
+      <div class="novidades-topo-bar">
+        <div class="secao-cabecalho novidades-cabecalho-esq">
+          <span class="secao-tag">EM ALTA • {{ novidades|length }} DESTAQUES</span>
+          <h2>Novidades 🔥</h2>
+          <p class="secao-subtitulo">Rolagem automática suave — use a roda do mouse, a barra ou as setas para explorar</p>
+        </div>
+
+        <div class="novidades-controles">
+          <button type="button" class="trilha-btn" id="btn-novidades-prev" aria-label="Rolar novidades para a esquerda" title="Voltar">&#10094;</button>
+          <button type="button" class="trilha-btn trilha-btn-pausa" id="btn-novidades-toggle" aria-pressed="false" aria-label="Pausar rolagem automática" title="Pausar / Retomar rolagem">
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="trilha-btn" id="btn-novidades-next" aria-label="Rolar novidades para a direita" title="Avançar">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="destaque-novidades" id="trilha-novidades" aria-label="Vitrine rotativa de novidades">
+        {% for prod in novidades %}
+        <a href="{{ prod.get_absolute_url }}" class="item novidade-card">
+          <div class="item-img-wrap">
+            {% if prod.badge %}<span class="item-badge">{{ prod.badge }}</span>{% endif %}
+            <img src="{{ prod.url_imagem }}" alt="{{ prod.nome }}" loading="lazy">
           </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>TERRORISTA</p>
+          <div class="nome-item">VER DETALHES &amp; ESCALAS</div>
+          <div class="destaque-nome-curto">
+            <small class="destaque-franquia">{{ prod.franquia }}</small>
+            <p>{{ prod.nome|truncatechars:50 }}</p>
+            <span class="destaque-item-valor">R$ {{ prod.preco }}</span>
           </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
+        </a>
+        {% endfor %}
+      </div>
+
+      <div class="destaque-ver-mais">
+        <a href="{% url "app-ecommerce:catalogo" %}" class="btn-ver-mais">Ver catálogo completo ({{ total_produtos }} produtos)</a>
+      </div>
+    </div>
+
+    <div class="secao-recentes" id="recem-lancados">
+      <div class="home-wrapper">
+
+        <!-- FILEIRA 1: CATÁLOGO — RECÉM LANÇADOS -->
+        <div class="prateleira-bloco">
+          <div class="prateleira-topo">
+            <div>
+              <h2><span class="prateleira-icone">🆕</span> CATÁLOGO — RECÉM LANÇADOS</h2>
+              <p class="secao-subtitulo">Deslize para o lado e confira os últimos modelos adicionados ao nosso acervo 3D</p>
             </div>
-            <p>TIKEN</p>
+            <div class="prateleira-controles">
+              <a href="{% url "app-ecommerce:catalogo" %}?ordem=recentes" class="contagem-pill contagem-pill-link">Ver todos ({{ recem_lancados|length }}) →</a>
+              <button type="button" class="trilha-btn" onclick="rolarTrilha('trilha-recentes', -1)" aria-label="Rolar recém lançados para a esquerda">&#10094;</button>
+              <button type="button" class="trilha-btn" onclick="rolarTrilha('trilha-recentes', 1)" aria-label="Rolar recém lançados para a direita">&#10095;</button>
+            </div>
           </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
+
+          <div class="trilha-horizontal" id="trilha-recentes">
+            {% for prod in recem_lancados %}
+            <a href="{{ prod.get_absolute_url }}" class="item trilha-card">
+              <div class="recente-img-box">
+                {% if prod.badge %}<span class="recente-badge">{{ prod.badge }}</span>{% endif %}
+                <img src="{{ prod.url_imagem }}" alt="{{ prod.nome }}" loading="lazy">
+              </div>
+              <div class="recente-corpo">
+                <small>{{ prod.franquia }}</small>
+                <strong>{{ prod.nome|truncatechars:46 }}</strong>
+                <div class="trilha-card-rodape">
+                  <span class="recente-preco">R$ {{ prod.preco }}</span>
+                  <span class="trilha-nota">★ {{ prod.nota_media }}</span>
+                </div>
+              </div>
+              <div class="nome-item">VER PÁGINA DO PRODUTO</div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- FILEIRA 2: ITENS MAIS POPULARES -->
+        <div class="prateleira-bloco">
+          <div class="prateleira-topo">
+            <div>
+              <h2><span class="prateleira-icone">🔥</span> ITENS MAIS POPULARES</h2>
+              <p class="secao-subtitulo">As peças campeãs de pedidos, buscas e coleções na Andrômeda Studio</p>
             </div>
-            <p>FIGURE</p>
+            <div class="prateleira-controles">
+              <a href="{% url "app-ecommerce:catalogo" %}?ordem=populares" class="contagem-pill contagem-pill-link">Mais populares →</a>
+              <button type="button" class="trilha-btn" onclick="rolarTrilha('trilha-populares', -1)" aria-label="Rolar mais populares para a esquerda">&#10094;</button>
+              <button type="button" class="trilha-btn" onclick="rolarTrilha('trilha-populares', 1)" aria-label="Rolar mais populares para a direita">&#10095;</button>
+            </div>
+          </div>
+
+          <div class="trilha-horizontal" id="trilha-populares">
+            {% for prod in mais_populares %}
+            <a href="{{ prod.get_absolute_url }}" class="item trilha-card">
+              <div class="recente-img-box">
+                <span class="recente-badge badge-ranking">#{{ forloop.counter }} POPULAR</span>
+                <img src="{{ prod.url_imagem }}" alt="{{ prod.nome }}" loading="lazy">
+              </div>
+              <div class="recente-corpo">
+                <small>{{ prod.franquia }}</small>
+                <strong>{{ prod.nome|truncatechars:46 }}</strong>
+                <div class="trilha-card-rodape">
+                  <span class="recente-preco">R$ {{ prod.preco }}</span>
+                  <span class="trilha-popularidade">🔥 {{ prod.total_avaliacoes }} avaliações</span>
+                </div>
+              </div>
+              <div class="nome-item">VER PÁGINA DO PRODUTO</div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- FILEIRA 3: ITENS MAIS AVALIADOS -->
+        <div class="prateleira-bloco">
+          <div class="prateleira-topo">
+            <div>
+              <h2><span class="prateleira-icone">⭐</span> ITENS MAIS AVALIADOS</h2>
+              <p class="secao-subtitulo">Esculturas e projetos com as maiores notas verificadas pelos clientes</p>
+            </div>
+            <div class="prateleira-controles">
+              <a href="{% url "app-ecommerce:catalogo" %}?ordem=avaliados" class="contagem-pill contagem-pill-link">Melhor avaliados →</a>
+              <button type="button" class="trilha-btn" onclick="rolarTrilha('trilha-avaliados', -1)" aria-label="Rolar mais avaliados para a esquerda">&#10094;</button>
+              <button type="button" class="trilha-btn" onclick="rolarTrilha('trilha-avaliados', 1)" aria-label="Rolar mais avaliados para a direita">&#10095;</button>
+            </div>
+          </div>
+
+          <div class="trilha-horizontal" id="trilha-avaliados">
+            {% for prod in mais_avaliados %}
+            <a href="{{ prod.get_absolute_url }}" class="item trilha-card">
+              <div class="recente-img-box">
+                <span class="recente-badge badge-estrela">★ {{ prod.nota_media }} / 5.0</span>
+                <img src="{{ prod.url_imagem }}" alt="{{ prod.nome }}" loading="lazy">
+              </div>
+              <div class="recente-corpo">
+                <small>{{ prod.franquia }}</small>
+                <strong>{{ prod.nome|truncatechars:46 }}</strong>
+                <div class="trilha-card-rodape">
+                  <span class="recente-preco">R$ {{ prod.preco }}</span>
+                  <span class="trilha-estrelas" aria-label="{{ prod.nota_media }} estrelas">★★★★★ <small>({{ prod.total_avaliacoes }})</small></span>
+                </div>
+              </div>
+              <div class="nome-item">VER PÁGINA DO PRODUTO</div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO GAMES 3D -->
+  <section class="section-games vitrine-tematica" id="section-games">
+    <div class="titulo-secao-games titulo-vitrine">
+      <h1>GAMES 3D</h1>
+    </div>
+    <nav class="games-nav vitrine-nav" aria-label="Filtrar por jogo">
+      <a class="cs ativa" onclick="gameClick('cs', this)">CS 2</a>
+      <a class="god" onclick="gameClick('god', this)">GOD</a>
+      <a class="tf" onclick="gameClick('tf', this)">TF 2</a>
+      <a class="hollow" onclick="gameClick('hollow', this)">HOLLOW</a>
+      <a class="lol" onclick="gameClick('lol', this)">LOL</a>
+      <a class="valorant" onclick="gameClick('valorant', this)">VALORANT</a>
+      <a class="cod" onclick="gameClick('cod', this)">COD</a>
+      <a class="fortnite" onclick="gameClick('fortnite', this)">FORTNITE</a>
+    </nav>
+    <div id="conteudo_game" class="vitrine-conteudo" data-subtema-atual="cs">
+      <div class="titulo">
+        <img src="https://logodownload.org/wp-content/uploads/2025/01/cs-2-logo.png" alt="Logo Counter-Strike 2">
+      </div>
+      <div class="container">
+        <div class="banner">
+          <img src="{% static "img/produtos/cs2-operador.jpg" %}" alt="Banner Counter-Strike 2">
+        </div>
+        <div class="itens">
+          <nav>
+            <a href="#section-games" class="subtab-ativa" onclick="navCs('figures'); return false;">FIGURES</a>
+            <a href="#section-games" onclick="navCs('maquetes'); return false;">MAQUETES</a>
+            <a href="#section-games" onclick="navCs('mascaras'); return false;">MASCARAS</a>
+          </nav>
+          <div class="itens-conteudo" id="itens-conteudo">
+            <div class="bloco" data-slug="operador-tatico-cs2-figure-3d">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/cs2-operador.jpg" %}" alt="Operador Tático CS 2">
+              </div>
+              <p>OPERADOR TÁTICO CS 2</p>
+            </div>
+            <div class="bloco" data-slug="ghost-call-of-duty-warzone-estatua-3d">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/ghost-cod.jpg" %}" alt="Ghost Operador Tático">
+              </div>
+              <p>GHOST TASK FORCE</p>
+            </div>
+            <div class="bloco" data-slug="maquete-diorama-personalizado-sob-encomenda">
+              <div class="bloco-img">
+                <img src="{% static "img/personalizados-ex1.webp" %}" alt="Maquete Bomb Site">
+              </div>
+              <p>DIORAMA DUST II</p>
+            </div>
+            <div class="bloco" data-slug="mascara-cosplay-mercenario-marvel-1-1">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/mascara-mercenaria.jpg" %}" alt="Máscara Tática">
+              </div>
+              <p>MÁSCARA TÁTICA 1:1</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="banner">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP94EBsb34Q6cxmYZp52e_zFzoexasXPwgxjWP7HMKMISz3FrBqyseT5k&s=10" alt="">
+    </div>
+  </section>
+
+  <!-- SEÇÃO COMICS 3D -->
+  <section class="section-comics vitrine-tematica" id="section-comics">
+    <div class="titulo-secao-comics titulo-vitrine">
+      <h1>COMICS 3D</h1>
+    </div>
+    <nav class="comics-nav vitrine-nav" aria-label="Filtrar por editora de quadrinhos">
+      <a class="marvel ativa" onclick="comicClick('marvel', this)">MARVEL</a>
+      <a class="dc" onclick="comicClick('dc', this)">DC</a>
+    </nav>
+    <div id="conteudo_comic" class="vitrine-conteudo" data-subtema-atual="marvel">
+      <div class="titulo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Marvel_Logo.svg" alt="Logo Marvel">
+      </div>
+      <div class="container container-invertido">
+        <div class="itens">
+          <nav>
+            <a href="#section-comics" class="subtab-ativa" onclick="navComic('figures', this); return false;">FIGURES</a>
+            <a href="#section-comics" onclick="navComic('maquetes', this); return false;">MAQUETES</a>
+            <a href="#section-comics" onclick="navComic('mascaras', this); return false;">MASCARAS</a>
+          </nav>
+          <div class="itens-conteudo" id="itens-conteudo-comics">
+            <div class="bloco" data-slug="mascara-cosplay-mercenario-marvel-1-1">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/mascara-mercenaria.jpg" %}" alt="Máscara Cosplay 1:1">
+              </div>
+              <p>MÁSCARA MERCENÁRIO 1:1</p>
+            </div>
+            <div class="bloco" data-slug="batman-dc-estatua-3d-gargula-gotham">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/batman-gargula.jpg" %}" alt="Estátua Herói">
+              </div>
+              <p>HERÓIS EM GÁRGULA</p>
+            </div>
+            <div class="bloco" data-slug="maquete-diorama-personalizado-sob-encomenda">
+              <div class="bloco-img">
+                <img src="{% static "img/personalizados-ex2.webp" %}" alt="Diorama Heróis">
+              </div>
+              <p>DIORAMA DE BATALHA</p>
+            </div>
+            <div class="bloco" data-slug="jinx-league-of-legends-escultura-3d">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/jinx-lol.jpg" %}" alt="Escultura Cultura Pop">
+              </div>
+              <p>EDIÇÃO COLECIONADOR</p>
+            </div>
+          </div>
+        </div>
+        <div class="banner">
+          <img src="{% static "img/produtos/mascara-mercenaria.jpg" %}" alt="Banner Comics 3D">
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section-gabinetes">
-  <div class="titulo-secao-gabinetes">
-    <h1>GABINETS CUSTOMIZADOS</h1>
-  </div>
-  <nav class="gabinetes-nav">
-    <a class="marvel" onclick="comicClick('marvel')">JOGO</a>
-    <a class="dc" onclick="comicClick('dc')">SERIE</a>
-    <a class="dc" onclick="comicClick('dc')">ANIME</a>
-    <a class="dc" onclick="comicClick('dc')">FILME</a>
-  </nav>
-  <div id="conteudo_gabinete">
-    <div class="titulo">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Marvel_Logo.svg" alt="">
+  <!-- SEÇÃO GABINETES CUSTOMIZADOS -->
+  <section class="section-gabinetes vitrine-tematica" id="section-gabinetes">
+    <div class="titulo-secao-gabinetes titulo-vitrine">
+      <h1>GABINETES CUSTOMIZADOS</h1>
     </div>
-    <div class="container">
-      <div class="itens">
-        <nav>
-          <a href="#section-games" onclick="navCs('figures')">FIGURES</a>
-          <a href="#section-games" onclick="navCs('maquetes')">MAQUETES</a>
-          <a href="#section-games" onclick="navCs('mascaras')">MASCARAS</a>
-        </nav>
-        <div class='itens-conteudo' id="itens-conteudo">
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
+    <nav class="gabinetes-nav vitrine-nav" aria-label="Filtrar tema de gabinete">
+      <a class="gab-jogo ativa" onclick="gabineteClick('jogo', this)">JOGO</a>
+      <a class="gab-serie" onclick="gabineteClick('serie', this)">SÉRIE</a>
+      <a class="gab-anime" onclick="gabineteClick('anime', this)">ANIME</a>
+      <a class="gab-filme" onclick="gabineteClick('filme', this)">FILME</a>
+    </nav>
+    <div id="conteudo_gabinete" class="vitrine-conteudo" data-subtema-atual="jogo">
+      <div class="titulo">
+        <h2 class="titulo-texto-fallback">SETUP &amp; MODS 3D</h2>
+      </div>
+      <div class="container container-invertido">
+        <div class="itens">
+          <nav>
+            <a href="#section-gabinetes" class="subtab-ativa" onclick="navGabinete('figures', this); return false;">SUPORTES GPU</a>
+            <a href="#section-gabinetes" onclick="navGabinete('maquetes', this); return false;">DIORAMAS INTERNOS</a>
+            <a href="#section-gabinetes" onclick="navGabinete('mascaras', this); return false;">FAN GRILLS</a>
+          </nav>
+          <div class="itens-conteudo" id="itens-conteudo-gabinetes">
+            <div class="bloco" data-slug="kit-gabinete-suporte-gpu-fan-grills-3d">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/kit-gabinete-gpu.jpg" %}" alt="Kit Suporte GPU + Fan Grills">
+              </div>
+              <p>SUPORTE GPU + FAN GRILLS</p>
             </div>
-            <p>ROMANOV</p>
+            <div class="bloco" data-slug="hollow-knight-diorama-cristais-hallownest">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/hollow-knight.jpg" %}" alt="Diorama Interno Setup">
+              </div>
+              <p>MINI DIORAMA P/ SETUP</p>
+            </div>
+            <div class="bloco" data-slug="drift-fortnite-lhama-loot-figure-3d">
+              <div class="bloco-img">
+                <img src="{% static "img/produtos/fortnite-drift.jpg" %}" alt="Figure Gamer">
+              </div>
+              <p>FIGURE INTERNA GAMER</p>
+            </div>
+            <div class="bloco" data-slug="miniatura-fusca-classico-3d-colecionador">
+              <div class="bloco-img">
+                <img src="{% static "img/fusca-teste/imagem1.jpg" %}" alt="Miniatura Clássica">
+              </div>
+              <p>MINIATURA DE MESA</p>
+            </div>
           </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>TERRORISTA</p>
+        </div>
+        <div class="banner">
+          <img src="{% static "img/produtos/kit-gabinete-gpu.jpg" %}" alt="Banner Gabinete Customizado">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRABALHOS PERSONALIZADOS -->
+  <section class="section-personalizados" id="section-personalizados">
+    <div class="home-wrapper">
+      <div class="secao-cabecalho secao-cabecalho-dark">
+        <span class="secao-tag tag-roxo">SOB ENCOMENDA</span>
+        <h2>TRABALHOS PERSONALIZADOS</h2>
+        <p class="secao-subtitulo">Transformamos sua ideia ou projeto 3D em uma peça colecionável exclusiva</p>
+      </div>
+
+      <div class="temas">
+        <div class="tema-item" style="background-image: url('{% static "img/personalizados-ex1.webp" %}')">
+          <div class="tema-overlay">
+            <h3>MAQUETES</h3>
+            <p>Cenários e arquiteturas em escala com precisão milimétrica</p>
+            <a href="{% url "app-ecommerce:catalogo" %}?categoria=dioramas" class="tema-btn">Venha conhecer as maquetes</a>
           </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>TIKEN</p>
+        </div>
+
+        <div class="tema-item" style="background-image: url('{% static "img/personalizados-ex2.webp" %}')">
+          <div class="tema-overlay">
+            <h3>DIORAMAS</h3>
+            <p>Cenas icônicas de filmes, animes e games para sua estante</p>
+            <a href="{% url "app-ecommerce:detalhe_produto" slug="hollow-knight-diorama-cristais-hallownest" %}" class="tema-btn">Venha conhecer os dioramas</a>
           </div>
-          <div class="bloco">
-            <div class="bloco-img">
-              <img src="https://makerworld.bblmw.com/makerworld/model/US4d9e136c3df811/design/2025-02-16_e8c4a0b5b82d2.jpg?x-oss-process=image/resize,w_1000/format,webp" alt="">
-            </div>
-            <p>FIGURE</p>
+        </div>
+
+        <div class="tema-item" style="background-image: url('{% static "img/personalizados-ex3.webp" %}')">
+          <div class="tema-overlay">
+            <h3>PERSONALIZADOS</h3>
+            <p>Envie seu modelo STL ou ideia e fazemos sob medida para você</p>
+            <a href="{% url "app-ecommerce:detalhe_produto" slug="maquete-diorama-personalizado-sob-encomenda" %}" class="tema-btn">Venha conhecer os personalizados</a>
           </div>
         </div>
       </div>
-      <div class="banner">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP94EBsb34Q6cxmYZp52e_zFzoexasXPwgxjWP7HMKMISz3FrBqyseT5k&s=10" alt="">
-      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-{% comment %} SECAO GABINETES CUSTOMIZADOS {% endcomment %}
+</main>
 
-{% comment %} SECAO QUADROS {% endcomment %}
+<script>
+  const urlCatalogo = "{% url 'app-ecommerce:catalogo' %}";
+  const vitrinesProdutos = {{ vitrines_json|safe }};
 
-{% comment %} SECAO CHAVEIROS {% endcomment %}
-
-<section class="section-personalizados">
-  <h2>TRABALHOS PERSONALIZADOS</h2>
-  <div class="temas">
-
-    <div class='tema-item' style="background-image: url('{% static "img/personalizados-ex1.webp" %}')">
-      <h3>MAQUETES</h3>
-      <button>Venha conhecer as maquetes</button>
-    </div>
-
-    <div class='tema-item' style="background-image: url('{% static "img/personalizados-ex2.webp" %}')">
-      <h3>DIORAMAS</h3>
-      <button>Venha conhecer os dioramas</button>
-    </div>
-
-    <div class='tema-item' style="background-image: url('{% static "img/personalizados-ex3.webp" %}')">
-      <h3>PERSONALIZADOS</h3>
-      <button>Venha conhecer os personalizados</button>
-    </div>
-
-  </div>
-</section>
-
-
-
-<script> 
   const cs = `{% include "global/partials/home/games/cs/cs.html" %}`;
   const csFigure = `{% include "global/partials/home/games/cs/csBloco/figure.html" %}`;
   const csMaquete = `{% include "global/partials/home/games/cs/csBloco/maquete.html" %}`;
@@ -360,7 +493,7 @@
   const lolMaquete = `{% include "global/partials/home/games/lol/lolBloco/maquete.html" %}`;
   const lolMascara = `{% include "global/partials/home/games/lol/lolBloco/mascara.html" %}`;
 </script>
-  
+
 <script src="{% static "js/carrossel.js" %}"></script>
-<script src="{% static "js/home.js" %}"></script>
+<script src="{% static "js/home.js" %}?v=8"></script>
 {% endblock content %}

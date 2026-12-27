@@ -1,0 +1,66 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Andrômeda Studio Admin{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+{% endblock %}
+
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/admin_andromeda.css' %}?v=4">
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="{% static 'js/admin_andromeda.js' %}?v=2" defer></script>
+{% endblock %}
+
+{% block branding %}
+<div class="andromeda-admin-brand">
+  <a href="{% url 'admin:index' %}" class="andromeda-brand-link">
+    <img src="{% static 'img/andromeda.jpeg' %}" alt="Andrômeda Studio" class="andromeda-brand-logo">
+    <div class="andromeda-brand-text">
+      <span class="andromeda-brand-title">ANDRÔMEDA</span>
+      <span class="andromeda-brand-sub">STUDIO 3D • ADMIN</span>
+    </div>
+  </a>
+
+  {% if has_permission %}
+  <nav class="andromeda-quick-top" aria-label="Atalhos administrativos">
+    <a href="{% url 'admin:index' %}" class="adm-top-link">
+      <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+    </a>
+    <a href="{% url 'admin:Ecommerce_pedido_changelist' %}" class="adm-top-link">
+      <i class="fa-solid fa-boxes-packing"></i> <span>Pedidos</span>
+    </a>
+    <a href="{% url 'admin:Ecommerce_produto_changelist' %}" class="adm-top-link">
+      <i class="fa-solid fa-cubes"></i> <span>Produtos</span>
+    </a>
+    <a href="{% url 'admin:Ecommerce_categoria_changelist' %}" class="adm-top-link">
+      <i class="fa-solid fa-layer-group"></i> <span>Categorias</span>
+    </a>
+    <a href="{% url 'admin:Ecommerce_avaliacaoproduto_changelist' %}" class="adm-top-link">
+      <i class="fa-solid fa-star"></i> <span>Avaliações</span>
+    </a>
+    <a href="/" target="_blank" rel="noopener" class="adm-top-link adm-top-loja">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Abrir Loja</span>
+    </a>
+  </nav>
+  {% endif %}
+</div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block footer %}
+<div class="andromeda-admin-footer">
+  <span>Andrômeda Studio 3D • Sistema de Gestão de E-commerce &amp; Impressão 3D</span>
+</div>
+{% endblock %}

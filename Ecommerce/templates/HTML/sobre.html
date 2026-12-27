@@ -1,0 +1,65 @@
+{% extends "global/base.html" %}
+{% load static %}
+
+{% block title %}Sobre Nós &amp; Central de Ajuda | Andrômeda Studio 3D{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "css/loja.css" %}?v=1">
+{% endblock extra_css %}
+
+{% block content %}
+<main class="loja-pagina">
+
+  <section class="loja-banner-topo">
+    <div class="loja-container">
+      <span class="loja-eyebrow">QUEM SOMOS &amp; SUPORTE</span>
+      <h1>Arte Colecionável Impressa em 3D</h1>
+      <p>Conheça o processo artesanal da Andrômeda Studio e tire todas as suas dúvidas sobre prazos, materiais e encomendas sob medida.</p>
+    </div>
+  </section>
+
+  <section class="loja-container sobre-secao" id="como-funciona">
+    <div class="sobre-grid">
+      <div class="sobre-card">
+        <span class="sobre-etapa">01</span>
+        <h3>Modelagem &amp; Fatiamento</h3>
+        <p>Selecionamos malhas 3D de altíssima densidade poligonal e calibramos cada peça para impressão em máquinas Bambu Lab de última geração.</p>
+      </div>
+      <div class="sobre-card">
+        <span class="sobre-etapa">02</span>
+        <h3>Pós-Processamento Fino</h3>
+        <p>Removemos suportes com precisão cirúrgica, aplicamos lixamento progressivo e selamos a superfície com primer automotivo antes da pintura.</p>
+      </div>
+      <div class="sobre-card">
+        <span class="sobre-etapa">03</span>
+        <h3>Pintura Feita à Mão</h3>
+        <p>Nossos artistas aplicam sombreados, dry-brush, efeitos metálicos e verniz protetor UV, tornando cada unidade uma obra única.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="loja-container faq-secao" id="faq">
+    <h2>Perguntas Frequentes (Central de Ajuda)</h2>
+    <div class="faq-lista">
+      <details class="faq-item" open>
+        <summary>Qual é o prazo de produção e envio?</summary>
+        <p>Como cada peça é impressa e pintada sob encomenda, o prazo médio de produção varia de <strong>4 a 8 dias úteis</strong> (informado na ficha técnica de cada um dos nossos {{ total_produtos }} produtos). Após a postagem, você recebe o código de rastreamento por e-mail e WhatsApp.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Qual a diferença entre "Sem Pintura (Primer)" e "Pintura à Mão"?</summary>
+        <p>Na versão <strong>Primer</strong>, você recebe a peça já impressa, limpa, lixada e com fundo cinza aplicado — ideal para hobbistas que gostam de pintar em casa pagando menos. Na versão <strong>Pintura à Mão</strong>, entregamos a escultura 100% colorida e envernizada pronta para exposição.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso enviar um arquivo STL próprio para vocês imprimirem?</summary>
+        <p>Sim! Você pode fazer o pedido pela página de <a href="{% url "app-ecommerce:detalhe_produto" slug="maquete-diorama-personalizado-sob-encomenda" %}">Projeto Personalizado</a> ou chamar nossa equipe diretamente no WhatsApp para orçamento sob medida.</p>
+      </details>
+      <details class="faq-item">
+        <summary>E se a peça sofrer alguma avaria no transporte?</summary>
+        <p>Utilizamos embalagem blindada com espuma moldada e plástico bolha reforçado. Ainda assim, todas as encomendas contam com <strong>Garantia de Envio Andrômeda</strong>: em caso de dano comprovado no transporte, fazemos a reposição sem custo.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+<script src="{% static "js/home.js" %}?v=4"></script>
+{% endblock content %}

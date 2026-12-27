@@ -1,0 +1,361 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static log admin_dashboard %}
+
+{% block coltype %}colM{% endblock %}
+{% block bodyclass %}{{ block.super }} andromeda-dashboard-body{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block sidebar %}{% endblock %}
+
+{% block content %}
+{% obter_metricas_dashboard as dash %}
+
+<div class="adm-dash">
+
+  <!-- Cabeçalho Boas-Vindas + Ações Rápidas -->
+  <section class="adm-hero-bar">
+    <div class="adm-hero-texto">
+      <span class="adm-eyebrow">CENTRAL DE OPERAÇÕES 3D</span>
+      <h1>Olá, {% firstof user.get_short_name user.get_username %}! 👋</h1>
+      <p>Acompanhe os pedidos da esteira de impressão, edite seu catálogo de peças 3D e monitore avaliações em tempo real.</p>
+    </div>
+
+    <div class="adm-hero-acoes">
+      <a href="{% url 'admin:Ecommerce_produto_add' %}" class="adm-cta adm-cta-primario">
+        <i class="fa-solid fa-plus"></i> Novo Produto 3D
+      </a>
+      <a href="{% url 'admin:Ecommerce_categoria_add' %}" class="adm-cta adm-cta-secundario">
+        <i class="fa-solid fa-folder-plus"></i> Nova Categoria
+      </a>
+      <a href="{% url 'admin:Ecommerce_pedido_changelist' %}" class="adm-cta adm-cta-secundario">
+        <i class="fa-solid fa-list-check"></i> Fila de Pedidos
+      </a>
+    </div>
+  </section>
+
+  <!-- 4 Cards Principais de KPI -->
+  <section class="adm-kpi-grid" aria-label="Indicadores principais">
+    <a href="{% url 'admin:Ecommerce_pedido_changelist' %}" class="adm-kpi-card kpi-receita">
+      <div class="adm-kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+      <div class="adm-kpi-info">
+        <span class="adm-kpi-label">Receita Total</span>
+        <strong class="adm-kpi-valor">R$ {{ dash.receita_total|floatformat:2 }}</strong>
+        <small>Ticket médio: R$ {{ dash.ticket_medio|floatformat:2 }}</small>
+      </div>
+    </a>
+
+    <a href="{% url 'admin:Ecommerce_pedido_changelist' %}" class="adm-kpi-card kpi-pedidos">
+      <div class="adm-kpi-icon"><i class="fa-solid fa-box-open"></i></div>
+      <div class="adm-kpi-info">
+        <span class="adm-kpi-label">Encomendas Registradas</span>
+        <strong class="adm-kpi-valor">{{ dash.total_pedidos }}</strong>
+        <small>{{ dash.em_fila_3d }} aguardando impressão/pintura</small>
+      </div>
+    </a>
+
+    <a href="{% url 'admin:Ecommerce_produto_changelist' %}" class="adm-kpi-card kpi-produtos">
+      <div class="adm-kpi-icon"><i class="fa-solid fa-cubes"></i></div>
+      <div class="adm-kpi-info">
+        <span class="adm-kpi-label">Catálogo de Produtos</span>
+        <strong class="adm-kpi-valor">{{ dash.produtos_ativos }} <span class="adm-kpi-frac">/ {{ dash.total_produtos }}</span></strong>
+        <small>{{ dash.produtos_destaque }}/20 destacados em Novidades 🔥</small>
+      </div>
+    </a>
+
+    <a href="{% url 'admin:Ecommerce_avaliacaoproduto_changelist' %}" class="adm-kpi-card kpi-comunidade">
+      <div class="adm-kpi-icon"><i class="fa-solid fa-star"></i></div>
+      <div class="adm-kpi-info">
+        <span class="adm-kpi-label">Satisfação &amp; VIPs</span>
+        <strong class="adm-kpi-valor">★ {{ dash.nota_geral }}</strong>
+        <small>{{ dash.total_avaliacoes }} avaliações • {{ dash.total_newsletter }} na newsletter</small>
+      </div>
+    </a>
+  </section>
+
+  <!-- Esteira Interativa de Produção 3D -->
+  <section class="adm-panel">
+    <div class="adm-panel-head">
+      <div>
+        <h2><i class="fa-solid fa-industry"></i> Esteira de Produção &amp; Envio 3D</h2>
+        <p>Clique em qualquer etapa para filtrar os pedidos correspondentes</p>
+      </div>
+      <a href="{% url 'admin:Ecommerce_pedido_changelist' %}" class="adm-link-ver-tudo">Ver todos os pedidos →</a>
+    </div>
+
+    <div class="adm-pipeline-grid">
+      {% for etapa in dash.esteira %}
+      <a href="{% url 'admin:Ecommerce_pedido_changelist' %}?status__exact={{ etapa.codigo }}" class="adm-pipe-card pipe-{{ etapa.cor }}">
+        <div class="adm-pipe-top">
+          <span class="adm-pipe-icon"><i class="fa-solid {{ etapa.icone }}"></i></span>
+          <strong class="adm-pipe-qtd">{{ etapa.quantidade }}</strong>
+        </div>
+        <h3>{{ etapa.titulo }}</h3>
+        <small>{{ etapa.subtitulo }}</small>
+        <div class="adm-pipe-bar">
+          <div class="adm-pipe-fill" style="width: {{ etapa.percentual }}%"></div>
+        </div>
+        <span class="adm-pipe-pct">{{ etapa.percentual }}% dos pedidos</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Gráficos Visuais: Categorias + Formas de Pagamento -->
+  <section class="adm-charts-grid">
+    <div class="adm-panel">
+      <div class="adm-panel-head">
+        <div>
+          <h2><i class="fa-solid fa-chart-bar"></i> Modelos por Categoria</h2>
+          <p>Clique na barra para filtrar produtos da categoria</p>
+        </div>
+      </div>
+
+      <div class="adm-bar-list">
+        {% for cat in dash.categorias_grafico %}
+        <a href="{% url 'admin:Ecommerce_produto_changelist' %}?categoria__id__exact={{ cat.id }}" class="adm-bar-item">
+          <div class="adm-bar-meta">
+            <strong>{{ cat.nome }}</strong>
+            <span>{{ cat.qtd }} modelos • Média R$ {{ cat.preco_medio|floatformat:0 }}</span>
+          </div>
+          <div class="adm-bar-track">
+            <div class="adm-bar-fill" style="width: {{ cat.largura_pct }}%"></div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="adm-panel">
+      <div class="adm-panel-head">
+        <div>
+          <h2><i class="fa-solid fa-credit-card"></i> Meios de Pagamento</h2>
+          <p>Distribuição dos pedidos por modalidade</p>
+        </div>
+      </div>
+
+      <div class="adm-pay-list">
+        {% for pag in dash.pagamentos_grafico %}
+        <a href="{% url 'admin:Ecommerce_pedido_changelist' %}?forma_pagamento__exact={{ pag.codigo }}" class="adm-pay-item">
+          <div class="adm-pay-info">
+            <span class="adm-pay-dot" style="background: {{ pag.cor }}"></span>
+            <strong>{{ pag.label }}</strong>
+          </div>
+          <div class="adm-pay-nums">
+            <strong>{{ pag.qtd }} ped.</strong>
+            <small>({{ pag.pct }}%)</small>
+          </div>
+          <div class="adm-pay-track">
+            <div class="adm-pay-fill" style="width: {{ pag.pct }}%; background: {{ pag.cor }};"></div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+
+      <div class="adm-atalhos-rapidos">
+        <h3>Atalhos Úteis</h3>
+        <div class="adm-atalhos-chips">
+          <a href="{% url 'admin:Ecommerce_produto_changelist' %}?destaque_novidade__exact=1">🔥 Produtos em Novidades</a>
+          <a href="{% url 'admin:Ecommerce_newsletterinscricao_changelist' %}">📧 Lista VIP Newsletter ({{ dash.total_newsletter }})</a>
+          <a href="{% url 'admin:auth_user_changelist' %}">👤 Usuários &amp; Equipe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Central Interativa com Abas + Busca Instantânea -->
+  <section class="adm-panel adm-hub-panel">
+    <div class="adm-hub-header">
+      <div class="adm-tabs" role="tablist">
+        <button type="button" class="adm-tab active" data-target="tab-pedidos" role="tab" aria-selected="true">
+          <i class="fa-solid fa-receipt"></i> Pedidos Recentes ({{ dash.pedidos_recentes|length }})
+        </button>
+        <button type="button" class="adm-tab" data-target="tab-produtos" role="tab" aria-selected="false">
+          <i class="fa-solid fa-images"></i> Vitrine Visual de Produtos ({{ dash.produtos_lista|length }})
+        </button>
+        <button type="button" class="adm-tab" data-target="tab-avaliacoes" role="tab" aria-selected="false">
+          <i class="fa-solid fa-comments"></i> Últimas Avaliações ({{ dash.avaliacoes_recentes|length }})
+        </button>
+      </div>
+
+      <div class="adm-instant-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="adm-filtro-rapido" placeholder="Filtrar linhas desta aba em tempo real..." aria-label="Filtrar tabela">
+      </div>
+    </div>
+
+    <!-- ABA 1: PEDIDOS RECENTES -->
+    <div class="adm-tab-pane active" id="tab-pedidos" role="tabpanel">
+      {% if dash.pedidos_recentes %}
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Cliente / Destino</th>
+              <th>Pagamento</th>
+              <th>Status na Esteira</th>
+              <th>Total</th>
+              <th>Data</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ped in dash.pedidos_recentes %}
+            <tr class="adm-filterable-row">
+              <td><span class="adm-code">#{{ ped.codigo }}</span></td>
+              <td>
+                <div class="adm-prod-title">
+                  <strong>{{ ped.nome_cliente }}</strong>
+                  <small>{{ ped.cidade_uf }} • {{ ped.email }}</small>
+                </div>
+              </td>
+              <td>
+                {% if ped.forma_pagamento == 'pix' %}
+                  <span class="adm-pill adm-pill-verde">Pix 5% OFF</span>
+                {% elif ped.forma_pagamento == 'cartao' %}
+                  <span class="adm-pill adm-pill-roxo">Cartão 10x</span>
+                {% else %}
+                  <span class="adm-pill adm-pill-laranja">Boleto</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if ped.status == 'recebido' %}
+                  <span class="adm-pill adm-pill-roxo">Recebido</span>
+                {% elif ped.status == 'producao' %}
+                  <span class="adm-pill adm-pill-laranja">Impressão 3D</span>
+                {% elif ped.status == 'enviado' %}
+                  <span class="adm-pill adm-pill-azul">Enviado</span>
+                {% else %}
+                  <span class="adm-pill adm-pill-verde">Entregue</span>
+                {% endif %}
+              </td>
+              <td><strong class="adm-price">R$ {{ ped.total|floatformat:2 }}</strong></td>
+              <td><small>{{ ped.criado_em|date:"d/m/Y H:i" }}</small></td>
+              <td>
+                <a href="{% url 'admin:Ecommerce_pedido_change' ped.pk %}" class="adm-btn-edit">Gerenciar →</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="adm-empty">Nenhum pedido registrado até o momento.</p>
+      {% endif %}
+    </div>
+
+    <!-- ABA 2: VITRINE VISUAL DE PRODUTOS -->
+    <div class="adm-tab-pane" id="tab-produtos" role="tabpanel">
+      <div class="adm-visual-grid">
+        {% for prod in dash.produtos_lista %}
+        <article class="adm-prod-card adm-filterable-row">
+          <div class="adm-prod-card-img">
+            <img src="{{ prod.url_imagem }}" alt="{{ prod.nome }}">
+            <span class="adm-prod-sku">{{ prod.sku }}</span>
+            {% if prod.destaque_novidade %}
+              <span class="adm-prod-flag">🔥 DESTAQUE</span>
+            {% endif %}
+          </div>
+          <div class="adm-prod-card-body">
+            <small>{{ prod.franquia }} • {{ prod.categoria.nome }}</small>
+            <h3>{{ prod.nome|truncatechars:48 }}</h3>
+            <div class="adm-prod-card-meta">
+              <strong class="adm-price">R$ {{ prod.preco|floatformat:2 }}</strong>
+              <span class="adm-rating">★ {{ prod.nota_media }} ({{ prod.total_avaliacoes }})</span>
+            </div>
+            <div class="adm-prod-card-actions">
+              <a href="{% url 'admin:Ecommerce_produto_change' prod.pk %}" class="adm-btn-edit">
+                <i class="fa-solid fa-pen-to-square"></i> Editar
+              </a>
+              <a href="{{ prod.get_absolute_url }}" target="_blank" rel="noopener" class="adm-btn-ghost">
+                Ver na Loja ↗
+              </a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ABA 3: ÚLTIMAS AVALIAÇÕES -->
+    <div class="adm-tab-pane" id="tab-avaliacoes" role="tabpanel">
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Produto</th>
+              <th>Nota</th>
+              <th>Comentário</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for av in dash.avaliacoes_recentes %}
+            <tr class="adm-filterable-row">
+              <td><strong>{{ av.autor }}</strong></td>
+              <td>{{ av.produto.nome|truncatechars:38 }}</td>
+              <td><span class="adm-rating">{{ av.estrelas_texto }}</span></td>
+              <td><small>{{ av.comentario|truncatechars:85 }}</small></td>
+              <td>
+                <a href="{% url 'admin:Ecommerce_avaliacaoproduto_change' av.pk %}" class="adm-btn-ghost">Moderar</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Módulos Completos do Django + Histórico de Ações -->
+  <section class="adm-bottom-grid">
+    <div class="adm-panel">
+      <div class="adm-panel-head">
+        <div>
+          <h2><i class="fa-solid fa-sliders"></i> Todos os Módulos do Sistema</h2>
+          <p>Acesso direto a todas as tabelas cadastradas</p>
+        </div>
+      </div>
+      <div class="app-list">
+        {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+      </div>
+    </div>
+
+    <div class="adm-panel">
+      <div class="adm-panel-head">
+        <div>
+          <h2><i class="fa-solid fa-clock-rotate-left"></i> Suas Ações Recentes</h2>
+          <p>Últimas alterações feitas por você no painel</p>
+        </div>
+      </div>
+
+      {% get_admin_log 8 as admin_log for_user user %}
+      {% if not admin_log %}
+        <p class="adm-empty">Nenhuma alteração registrada recentemente.</p>
+      {% else %}
+        <ul class="adm-log-list">
+          {% for entry in admin_log %}
+          <li class="adm-log-item">
+            <span class="adm-log-dot {% if entry.is_addition %}add{% elif entry.is_change %}chg{% else %}del{% endif %}"></span>
+            <div>
+              {% if entry.is_deletion or not entry.get_admin_url %}
+                <strong>{{ entry.object_repr }}</strong>
+              {% else %}
+                <a href="{{ entry.get_admin_url }}"><strong>{{ entry.object_repr }}</strong></a>
+              {% endif %}
+              <small>
+                {% if entry.is_addition %}Adicionado{% elif entry.is_change %}Editado{% else %}Removido{% endif %}
+                {% if entry.content_type %} • {{ entry.content_type.name|capfirst }}{% endif %}
+              </small>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

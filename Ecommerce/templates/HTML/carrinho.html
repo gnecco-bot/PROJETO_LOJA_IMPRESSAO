@@ -1,0 +1,152 @@
+{% extends "global/base.html" %}
+{% load static %}
+
+{% block title %}Meu Carrinho | Andrômeda Studio 3D{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "css/loja.css" %}?v=1">
+{% endblock extra_css %}
+
+{% block content %}
+<main class="loja-pagina">
+
+  <section class="loja-banner-topo compacto">
+    <div class="loja-container">
+      <span class="loja-eyebrow">ETAPA 1 DE 2</span>
+      <h1>Carrinho de Compras</h1>
+    </div>
+  </section>
+
+  <section class="loja-container">
+    {% if itens_carrinho %}
+    <div class="carrinho-layout">
+
+      <div class="carrinho-lista">
+        <div class="carrinho-lista-topo">
+          <strong>Itens selecionados ({{ carrinho_total_itens }})</strong>
+          <form action="{% url "app-ecommerce:atualizar_carrinho" %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="limpar">
+            <button type="submit" class="btn-limpar-carrinho">Esvaziar carrinho</button>
+          </form>
+        </div>
+
+        {% for item in itens_carrinho %}
+        <article class="carrinho-item">
+          <a href="{{ item.produto.get_absolute_url }}" class="carrinho-thumb">
+            <img src="{{ item.produto.url_imagem }}" alt="{{ item.produto.nome }}">
+          </a>
+
+          <div class="carrinho-info">
+            <span class="prod-franquia">{{ item.produto.franquia }} • SKU {{ item.produto.sku }}</span>
+            <h3><a href="{{ item.produto.get_absolute_url }}">{{ item.produto.nome }}</a></h3>
+            <div class="carrinho-variantes">
+              <span><strong>Tamanho:</strong> {{ item.escala_label }}</span>
+              <span><strong>Acabamento:</strong> {{ item.acabamento_label }}</span>
+            </div>
+          </div>
+
+          <div class="carrinho-controles">
+            <div class="carrinho-qtd">
+              <form action="{% url "app-ecommerce:atualizar_carrinho" %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="chave" value="{{ item.chave }}">
+                <input type="hidden" name="acao" value="menos">
+                <button type="submit" aria-label="Diminuir">−</button>
+              </form>
+              <span>{{ item.quantidade }}</span>
+              <form action="{% url "app-ecommerce:atualizar_carrinho" %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="chave" value="{{ item.chave }}">
+                <input type="hidden" name="acao" value="mais">
+                <button type="submit" aria-label="Aumentar">+</button>
+              </form>
+            </div>
+
+            <div class="carrinho-valores">
+              <strong>R$ {{ item.subtotal }}</strong>
+              <small>R$ {{ item.preco_unitario }} / un.</small>
+            </div>
+
+            <form action="{% url "app-ecommerce:atualizar_carrinho" %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="chave" value="{{ item.chave }}">
+              <input type="hidden" name="acao" value="remover">
+              <button type="submit" class="btn-remover-item" title="Remover item" aria-label="Remover item">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </form>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <aside class="carrinho-resumo">
+        <h2>Resumo do Pedido</h2>
+        <div class="resumo-linha">
+          <span>Subtotal dos produtos</span>
+          <strong>R$ {{ subtotal_carrinho }}</strong>
+        </div>
+        <div class="resumo-linha verde">
+          <span>Frete (Promoção 1ª Compra)</span>
+          <strong>GRÁTIS</strong>
+        </div>
+        <div class="resumo-linha">
+          <span>Brinde exclusivo 3D</span>
+          <strong>Incluso 🎁</strong>
+        </div>
+        <hr>
+        <div class="resumo-total">
+          <span>Total no Cartão (10x s/ juros)</span>
+          <strong>R$ {{ subtotal_carrinho }}</strong>
+        </div>
+        <div class="resumo-pix-box">
+          <span>Valor com 5% OFF no Pix:</span>
+          <strong>R$ {{ total_pix_carrinho }}</strong>
+          <small>Economia imediata de R$ {{ desconto_pix_carrinho }}</small>
+        </div>
+
+        <a href="{% url "app-ecommerce:checkout" %}" class="btn-finalizar-compra">
+          Finalizar Pedido →
+        </a>
+        <a href="{% url "app-ecommerce:catalogo" %}" class="link-continuar-comprando">
+          ← Continuar explorando o catálogo
+        </a>
+      </aside>
+
+    </div>
+    {% else %}
+    <div class="estado-vazio">
+      <i class="fa-solid fa-cart-arrow-down"></i>
+      <h2>Seu carrinho está vazio</h2>
+      <p>Explore nossas 12+ esculturas, dioramas, máscaras cosplay e suportes impressos em 3D!</p>
+      <a href="{% url "app-ecommerce:catalogo" %}" class="btn-primario-loja">Explorar Catálogo</a>
+    </div>
+
+    {% if sugestoes %}
+    <div class="sugestoes-bloco">
+      <h2>Destaques para começar sua coleção</h2>
+      <div class="catalogo-grid">
+        {% for prod in sugestoes %}
+        <article class="prod-card">
+          <a href="{{ prod.get_absolute_url }}" class="prod-card-img">
+            {% if prod.badge %}<span class="prod-card-badge">{{ prod.badge }}</span>{% endif %}
+            <img src="{{ prod.url_imagem }}" alt="{{ prod.nome }}">
+          </a>
+          <div class="prod-card-body">
+            <span class="prod-franquia">{{ prod.franquia }}</span>
+            <h2><a href="{{ prod.get_absolute_url }}">{{ prod.nome }}</a></h2>
+            <div class="prod-atual" style="margin-bottom: 12px;">R$ {{ prod.preco }}</div>
+            <a href="{{ prod.get_absolute_url }}" class="btn-ver-detalhes">Ver Produto</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% endif %}
+  </section>
+
+</main>
+<script src="{% static "js/home.js" %}?v=4"></script>
+{% endblock content %}

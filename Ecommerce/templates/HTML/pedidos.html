@@ -1,0 +1,67 @@
+{% extends "global/base.html" %}
+{% load static %}
+
+{% block title %}Meus Pedidos | Andrômeda Studio 3D{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static "css/loja.css" %}?v=2">
+{% endblock extra_css %}
+
+{% block content %}
+<main class="loja-pagina">
+
+  <section class="loja-banner-topo compacto">
+    <div class="loja-container">
+      <span class="loja-eyebrow">RASTREAMENTO &amp; HISTÓRICO</span>
+      <h1>Consultar Meus Pedidos</h1>
+      <p>Pesquise pelo código do pedido (ex: AND-XXXXXX) ou pelo e-mail utilizado na compra.</p>
+    </div>
+  </section>
+
+  <section class="loja-container">
+    <form method="get" action="{% url "app-ecommerce:consultar_pedidos" %}" class="busca-pedido-form">
+      <input type="text" name="busca" value="{{ termo }}" placeholder="Digite o código do pedido ou seu e-mail..." required>
+      <button type="submit" class="btn-primario-loja">Consultar</button>
+    </form>
+
+    {% if pedidos %}
+    <div class="lista-pedidos">
+      {% for ped in pedidos %}
+      <article class="pedido-card">
+        <div class="pedido-card-topo">
+          <div>
+            <strong>Pedido #{{ ped.codigo }}</strong>
+            <small>Realizado em {{ ped.criado_em|date:"d/m/Y H:i" }} • {{ ped.nome_cliente }}</small>
+          </div>
+          <div class="pedido-card-direita">
+            <span class="status-pill">{{ ped.get_status_display }}</span>
+            <strong>R$ {{ ped.total }}</strong>
+            <a href="{% url "app-ecommerce:confirmacao_pedido" ped.codigo %}" class="btn-ver-detalhes">Ver Recibo</a>
+          </div>
+        </div>
+        <ul class="pedido-itens-resumo">
+          {% for it in ped.itens.all %}
+          <li>{{ it.quantidade }}x {{ it.nome_produto }} — <em>{{ it.escala }} / {{ it.acabamento }}</em></li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="estado-vazio">
+      <i class="fa-solid fa-box-open"></i>
+      {% if termo %}
+        <h2>Nenhum pedido encontrado para "{{ termo }}"</h2>
+        <p>Confira se digitou o código completo (ex: AND-1A2B3C) ou o mesmo e-mail usado no checkout.</p>
+      {% else %}
+        <h2>Consulte suas encomendas 3D</h2>
+        <p>Assim que você finalizar um pedido no site, ele aparecerá automaticamente aqui ou poderá ser buscado acima.</p>
+      {% endif %}
+      <a href="{% url "app-ecommerce:catalogo" %}" class="btn-primario-loja">Conhecer o Catálogo</a>
+    </div>
+    {% endif %}
+  </section>
+
+</main>
+<script src="{% static "js/home.js" %}?v=4"></script>
+{% endblock content %}

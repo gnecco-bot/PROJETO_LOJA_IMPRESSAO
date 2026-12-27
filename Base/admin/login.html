@@ -1,0 +1,72 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static "admin/css/login.css" %}">
+  {{ form.media }}
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} login andromeda-login-page{% endblock %}
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div class="adm-login-card">
+  <div class="adm-login-brand">
+    <img src="{% static 'img/andromeda.jpeg' %}" alt="Logo Andrômeda Studio">
+    <h1>ANDRÔMEDA <span>ADMIN</span></h1>
+    <p>Gestão de Catálogo, Pedidos &amp; Produção 3D</p>
+  </div>
+
+  {% if form.errors and not form.non_field_errors %}
+  <div class="adm-login-error">
+    Por favor, verifique seu usuário e senha abaixo.
+  </div>
+  {% endif %}
+
+  {% if form.non_field_errors %}
+    {% for error in form.non_field_errors %}
+    <div class="adm-login-error">{{ error }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if user.is_authenticated %}
+  <div class="adm-login-error">
+    Você está autenticado como <strong>{{ username }}</strong>, mas não tem permissão para acessar esta área.
+  </div>
+  {% endif %}
+
+  <form action="{{ app_path }}" method="post" id="login-form" class="adm-login-form">
+    {% csrf_token %}
+    <div class="adm-login-field">
+      <label for="{{ form.username.id_for_label }}"><i class="fa-regular fa-user"></i> Usuário</label>
+      {{ form.username }}
+      {{ form.username.errors }}
+    </div>
+
+    <div class="adm-login-field">
+      <label for="{{ form.password.id_for_label }}"><i class="fa-solid fa-lock"></i> Senha</label>
+      <div class="adm-pass-wrap">
+        {{ form.password }}
+        <button type="button" class="adm-toggle-pass" id="btn-toggle-senha" aria-label="Mostrar ou ocultar senha">
+          <i class="fa-regular fa-eye"></i>
+        </button>
+      </div>
+      {{ form.password.errors }}
+      <input type="hidden" name="next" value="{{ next }}">
+    </div>
+
+    <button type="submit" class="adm-login-submit">
+      Entrar no Painel <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </form>
+
+  <div class="adm-login-back">
+    <a href="/">← Voltar para a loja pública</a>
+  </div>
+</div>
+{% endblock %}
